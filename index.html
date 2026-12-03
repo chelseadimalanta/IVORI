@@ -222,7 +222,7 @@ p{margin:0}
 .note{font-size:14px;color:var(--glacier-deep);font-weight:500}
 @media (max-width:860px){.news{grid-template-columns:1fr}}
 footer{margin-top:96px;background:var(--silver);padding:56px 0 32px;font-size:14px}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
 .foot h4{margin:0 0 12px;font-size:13px;font-weight:500}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot a{text-decoration:none;color:var(--ash)}
@@ -320,6 +320,51 @@ details .body{padding:0 0 20px;color:var(--ash);font-size:15px;display:grid;gap:
 .guide-grid p{color:var(--ash);font-size:15px}
 @media (max-width:860px){.guide-grid{grid-template-columns:1fr}}
 .view{min-height:60vh}
+
+/* Pages: account, journal, policies */
+.page{max-width:760px;padding:8px 0 88px}
+.page h2{font-size:22px;font-weight:400;margin:36px 0 10px}
+.page p,.page li{color:#3A3F45;font-size:17px;line-height:1.65}
+.page p+p{margin-top:12px}
+.page ul{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.rates{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.rates th,.rates td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+.rates th{font-weight:500;background:var(--silver)}
+.acct{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:8px 0 88px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:grid;gap:16px;align-content:start}
+.panel h2{font-size:22px;font-weight:400}
+.panel form{display:grid;gap:14px}
+.panel .hint{font-size:13px;color:var(--ash)}
+.order{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:15px}
+.order span:nth-child(2){font-variant-numeric:tabular-nums}
+.order small{color:var(--ash);grid-column:1/-1}
+@media (max-width:860px){.acct{grid-template-columns:1fr}.panel{padding:24px}}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:88px}
+.jcard{display:grid;gap:12px;text-decoration:none;color:inherit}
+.jcard .img{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--metal)}
+.jcard .img img{transition:transform .5s ease}
+.jcard:hover .img img{transform:scale(1.03)}
+.jcard h3{font-size:20px;font-weight:400;line-height:1.3}
+.jcard p{color:var(--ash);font-size:15px}
+@media (max-width:900px){.jgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.jgrid{grid-template-columns:1fr}}
+.article-hero{aspect-ratio:16/8;border-radius:var(--radius);overflow:hidden;margin:8px 0 32px;background:var(--metal)}
+.video{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.video video{width:100%;border-radius:var(--radius);background:#16181B;aspect-ratio:16/9}
+.video details{margin-top:8px}
+@media (max-width:860px){.video{grid-template-columns:1fr;gap:24px}}
+.secure{display:grid;gap:10px;background:var(--glacier-soft);border-radius:var(--radius);padding:16px 18px;font-size:14px;color:#2B3A42}
+.secure b{font-weight:500;display:flex;gap:8px;align-items:center}
+.secure svg{width:16px;height:16px}
+.paychips{display:flex;flex-wrap:wrap;gap:6px}
+.paychips span{border:1px solid #B9C9D2;background:#fff;border-radius:6px;padding:3px 8px;font-size:12px;letter-spacing:.04em}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--ash)}
+.share a,.share button{color:var(--ink);font-size:14px;background:none;border:1px solid #B9BEC5;border-radius:999px;padding:6px 14px;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--ink)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.social a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+.social a:hover{border-color:var(--ink)}
+.icon-btn .initial{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:500}
 </style>
 </head>
 <body>
@@ -343,15 +388,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#shop" data-cat="Mouthcare">Mouthcare</a>
       <a href="#shop" data-cat="Tools">Tools</a>
       <a href="#shop" data-cat="Accessories">Accessories</a>
-      <a href="#refills">How refills work</a>
+      <a href="#refills">Refills</a>
+      <a href="#journal">Journal</a>
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="searchbar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <button class="icon-btn" aria-label="Account (coming soon)" title="Account (coming soon)">
+      <a class="icon-btn" id="acctBtn" href="#account" aria-label="Sign in or create an account" title="Account">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-      </button>
+      </a>
       <button class="icon-btn" id="bagBtn" aria-label="Bag, 0 items">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="count" id="bagCount" hidden>0</span>
@@ -385,15 +431,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul></div>
       <div><h4>Help</h4><ul>
         <li><a href="#refills">How refills work</a></li>
-        <li><a href="#refills">Subscriptions</a></li>
-        <li><a href="#refills">Shipping and returns</a></li>
-        <li><a href="#refills">Recycling program</a></li>
+        <li><a href="#shipping">Shipping and returns</a></li>
+        <li><a href="#shipping">Pricing and FAQ</a></li>
+        <li><a href="#account">Your account</a></li>
       </ul></div>
-      <div><h4>Follow</h4><ul>
-        <li><a href="#home">Instagram</a></li>
-        <li><a href="#home">TikTok</a></li>
-        <li><a href="#home">Pinterest</a></li>
+      <div><h4>IVORI</h4><ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#privacy">Privacy and security</a></li>
+        <li><a href="mailto:hello@ivori.ca">hello@ivori.ca</a></li>
       </ul></div>
+      <div><h4>Follow</h4><ul id="footSocial"></ul></div>
     </div>
     <div class="foot-base">
       <span>© 2026 IVORI · Canada (CAD)</span>
@@ -427,6 +475,74 @@ const IMAGES={
 const LIFE={counter:'images/life-counter.jpg',travel:'images/life-travel.jpg',hands:'images/life-hands.jpg'};
 const LIFE_ALT={counter:'IVORI toothpaste, brush and stand on a marble bathroom counter',travel:'IVORI travel kit inside an open toiletry bag',hands:'Hands squeezing an IVORI aluminum toothpaste tube over a sink'};
 const FREQ=['Every month','Every 2 months','Every 3 months'];
+/* Social accounts: update the handles here once the accounts are live. */
+const SOCIAL=[['Instagram','https://www.instagram.com/ivori.care/'],['TikTok','https://www.tiktok.com/@ivori.care'],['Pinterest','https://www.pinterest.com/ivoricare/']];
+/* Alt text for each product's main photo. */
+const ALT={
+  'daily-toothpaste':'Brushed silver IVORI Daily Toothpaste tube standing upright on a soft grey background',
+  'toothpaste-tablets':'Open IVORI steel tin full of white toothpaste tablets, with the lid leaning beside it',
+  'mouthwash':'Brushed aluminum IVORI Mouthwash Concentrate bottle on a soft grey background',
+  'silk-floss':'Open IVORI steel floss case showing the floss spool inside, with the lid beside it',
+  'tongue-scraper':'U-shaped polished steel IVORI tongue scraper standing on its two ends',
+  'aluminum-toothbrush':'Silver IVORI aluminum toothbrush standing upright with four spare brush heads around its base',
+  'water-flosser':'Slim silver IVORI cordless water flosser next to its brushed aluminum storage case',
+  'brush-stand':'IVORI aluminum stand holding a toothbrush and toothpaste tube, next to a metal storage box',
+  'wall-mount':'IVORI toothbrush docked in a slim aluminum wall mount on a grey tile wall',
+  'travel-kit':'Closed brushed aluminum IVORI travel case with a small front clasp',
+  'switch-kit':'The IVORI Switch Kit on a metal tray: toothbrush, toothpaste, floss case, tongue scraper and stand',
+  'black-cherry':'Burgundy IVORI Black Cherry toothpaste tube with a silver cap, limited edition'
+};
+/* Extra angles. Files that are not in images/ yet are skipped automatically. */
+const EXTRA={
+  'daily-toothpaste':[['toothpaste-2','Toothpaste tube lying flat with the cap off and paste on a steel toothbrush'],['toothpaste-3','Close up of the crimped end and screw cap of the aluminum tube']],
+  'toothpaste-tablets':[['tablets-2','Top view of the open tablet tin with the lid beside it'],['tablets-3','Closed tablet tin from the side with three tablets stacked in front']],
+  'mouthwash':[['mouthwash-2','Mouthwash bottle beside a glass of water with drops falling in'],['mouthwash-3','Back of the mouthwash bottle showing the label area']],
+  'silk-floss':[['floss-2','Top view of the open floss case showing the refill spool'],['floss-3','Closed floss case with a strand of floss pulled across the surface']],
+  'tongue-scraper':[['scraper-2','Tongue scraper lying flat, seen from above to show its curve'],['scraper-3','Close up of the IVORI name engraved on the scraper handle']],
+  'aluminum-toothbrush':[['toothbrush-2','Toothbrush lying on its side with a USB-C charging cable plugged in'],['toothbrush-3','Close up of the brush head and soft grey bristles']],
+  'water-flosser':[['waterflosser-2','Water flosser with the tank open and the nozzle removed beside it'],['waterflosser-3','Close up of the flosser buttons and three pressure mode lights']],
+  'brush-stand':[['stand-2','Empty brush stand from above showing the slots for brush and tube'],['stand-3','Brush stand with brush and toothpaste on a white marble counter']],
+  'wall-mount':[['wallmount-2','Empty wall mount on grey tile, side view showing how thin it is'],['wallmount-3','Wall mount with a docked brush beside a bathroom mirror']],
+  'travel-kit':[['travelkit-2','Open travel case from above with a folding brush, floss, tablets and a small tube inside'],['travelkit-3','Closed travel case inside an open grey toiletry bag']],
+  'switch-kit':[['switchkit-2','All Switch Kit pieces laid out in a grid from above'],['switchkit-3','Switch Kit pieces arranged on a white marble bathroom counter']],
+  'black-cherry':[['blackcherry-2','Burgundy toothpaste tube lying flat beside fresh dark cherries'],['blackcherry-3','Burgundy Black Cherry tube standing next to the silver Daily Toothpaste tube']]
+};
+const JOURNAL=[
+ {slug:'switch',title:'How to switch to natural oral care, one piece at a time',img:'counter',read:'4 min read',
+  dek:"You don't need to throw anything out. Start with what runs out first.",
+  body:`<p>The easiest switch is the one you don't notice. Instead of replacing your whole routine in one weekend, swap each product when it runs out.</p>
+  <h2>1. Start with toothpaste</h2><p>It is the product you go through fastest, so it is the quickest win. Finish your current tube, then move to Daily Toothpaste or Toothpaste Tablets.</p>
+  <h2>2. Floss next</h2><p>Most floss comes on a plastic spool in a plastic case. Our Silk Floss sits in a steel case and refills with a paper wrapped spool.</p>
+  <h2>3. Keep your brush until it is worn</h2><p>When the bristles start to spread, switch to the Aluminum Toothbrush. From then on, only the head gets replaced.</p>
+  <h2>4. Add the small extras</h2><p>A tongue scraper and mouthwash concentrate round out the routine. Both are optional, and both last a long time.</p>
+  <h2>5. Put refills on autopilot</h2><p>Once you know how fast you use each product, set a refill schedule so you never run out. You can skip or pause anytime.</p>
+  <p>Prefer to do it all at once? <a href="#p-switch-kit">The Switch Kit</a> has the five core pieces and saves $29.</p>`},
+ {slug:'refills',title:'Setting up a refill schedule that fits your home',img:'hands',read:'3 min read',
+  dek:'How long each product lasts, and how to pick the right frequency.',
+  body:`<p>Every refill can arrive every 1, 2 or 3 months. Here is a simple way to choose.</p>
+  <table class="rates"><thead><tr><th>Product</th><th>Lasts one person about</th><th>Suggested schedule</th></tr></thead><tbody>
+  <tr><td>Daily Toothpaste, 75 ml</td><td>2 months</td><td>Every 2 months</td></tr>
+  <tr><td>Toothpaste Tablets, 60</td><td>1 month</td><td>Every month</td></tr>
+  <tr><td>Silk Floss refill</td><td>2 months</td><td>Every 2 months</td></tr>
+  <tr><td>Mouthwash Concentrate</td><td>3 months</td><td>Every 3 months</td></tr></tbody></table>
+  <h2>Sharing with someone?</h2><p>Two people brushing twice a day will go through a tube in about a month, so move toothpaste to monthly.</p>
+  <h2>Change it anytime</h2><p>From your account you can skip a delivery, pause or cancel. Subscriptions save 15% on every order.</p>
+  <h2>Send the empties back</h2><p>Every third refill includes a free return label. We recycle the aluminum and steel so it can be made into new packaging.</p>`},
+ {slug:'travel',title:'Packing a plastic-free travel kit for carry-on',img:'travel',read:'3 min read',
+  dek:'What counts as a liquid at airport security, and what to bring.',
+  body:`<p>In Canada, liquids, gels and aerosols in your carry-on must be in containers of 100 ml or less, packed together in one clear bag of about 1 litre. Toothpaste counts as a gel.</p>
+  <h2>What we pack</h2><ul><li>Toothpaste Tablets, which are solid, so they stay out of your liquids bag</li><li>A 25 ml travel tube of Daily Toothpaste, if you prefer paste</li><li>Silk Floss in its steel case</li><li>A folding brush</li></ul>
+  <p>The <a href="#p-travel-kit">Travel Kit</a> holds all of it in one aluminum case, and you can refill it from your products at home before each trip.</p>
+  <p>Rules change, so check the Canadian Air Transport Security Authority (CATSA) website before you fly.</p>`},
+ {slug:'ingredients',title:"What's in our toothpaste, in plain words",img:'images/toothpaste.jpg',read:'3 min read',
+  dek:'Hydroxyapatite, xylitol and peppermint oil, and what we leave out.',
+  body:`<p>We list every ingredient on every product page. Here is what the main ones are and why they are there.</p>
+  <h2>Hydroxyapatite</h2><p>A mineral that is naturally found in tooth enamel. It gives the paste a gentle polishing texture and is used in toothpastes in many countries.</p>
+  <h2>Xylitol</h2><p>A plant-based sweetener that gives a clean taste without sugar.</p>
+  <h2>Peppermint oil</h2><p>For a cool, fresh finish without the burn of strong foaming agents.</p>
+  <h2>What we leave out</h2><p>No SLS, parabens, microplastics or artificial dyes.</p>
+  <h2>A note on fluoride</h2><p>Our toothpaste is fluoride-free. If you are at higher risk of cavities, ask your dentist whether a fluoride toothpaste is right for you.</p>`}
+];
 
 const PRODUCTS=[
  {id:'daily-toothpaste',name:'Daily Toothpaste',shape:'tube',price:14,cat:'Toothpaste',tags:['Subscription','Refillable'],tag:'Bestseller',sub:true,
@@ -516,7 +632,8 @@ function art(shape,finish,label){
 }
 const finishOf=(p,opt)=>p.finish||(/Graphite/.test(opt||'')?'graphite':'silver');
 function photo(src,alt,pos){return `<img src="${src}" alt="${esc(alt)}" style="width:100%;height:100%;object-fit:cover;object-position:${pos||'50% 50%'}">`}
-function pic(p,opt,label){return IMAGES[p.id]?photo(IMAGES[p.id],label||p.name):art(p.shape,finishOf(p,opt),label||p.name)}
+function pic(p,opt,label){return IMAGES[p.id]?photo(IMAGES[p.id],label||ALT[p.id]||p.name):art(p.shape,finishOf(p,opt),label||p.name)}
+function extraShots(p){return (EXTRA[p.id]||[]).map(([f,a])=>`<div class="shot"><img src="images/${f}.jpg" alt="${esc(a)}" onerror="this.parentNode.remove()" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
 
 /* ---------- State ---------- */
 const state={filters:{cat:new Set(),tags:new Set()},sort:'featured',query:'',bag:[],sel:{},code:'',codeMsg:''};
@@ -524,6 +641,9 @@ try{state.bag=JSON.parse(localStorage.getItem('ivori-bag')||'[]');state.code=loc
 if(!CODES[state.code])state.code='';
 state.bag=state.bag.filter(i=>PRODUCTS.some(p=>p.id===i.id));
 function save(){try{localStorage.setItem('ivori-bag',JSON.stringify(state.bag));localStorage.setItem('ivori-code',state.code)}catch(e){}}
+/* Demo account: stored only in this browser. No password is saved. */
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+state.user=store.get('ivori-user',null);state.orders=store.get('ivori-orders',[]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
@@ -584,19 +704,34 @@ function viewHome(){
     <div class="grid">${best.map(card).join('')}</div>
   </section>
 
+  <section class="wrap section" style="padding-top:0">
+    <div class="video">
+      <video controls preload="metadata" poster="media/ivori-routine-poster.jpg" aria-describedby="vidDesc">
+        <source src="media/ivori-routine.mp4" type="video/mp4">
+        <track kind="captions" src="media/ivori-routine.vtt" srclang="en" label="English" default>
+      </video>
+      <div style="display:grid;gap:14px">
+        <span class="kicker">Watch · 1 minute</span>
+        <h2 class="h-l">The IVORI routine</h2>
+        <p class="lede" id="vidDesc">See every piece, from the Switch Kit to refills, in one minute. Captions are on by default.</p>
+        <details><summary>Read the transcript</summary><div class="body" id="transcript"><p>Loading transcript…</p></div></details>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap promos">
     <div class="promo light">
       <span class="kicker">Start here</span>
       <h2 class="h-l">The Switch Kit</h2>
       <p class="sub">Five pieces. One clean routine. Save $29.</p>
-      <div class="links"><a class="link" href="#p-switch-kit">Learn more</a><a class="link" href="#p-switch-kit">Buy for $79</a></div>
+      <div class="links"><a class="link" href="#p-switch-kit">Shop the kit, $79</a><a class="link" href="#j-switch">How to switch</a></div>
       <div class="art">${pic(byId('switch-kit'))}</div>
     </div>
     <div class="promo dark">
       <span class="kicker">New</span>
       <h2 class="h-l">Cordless Water Flosser</h2>
       <p class="sub">Three modes. USB-C. Slim aluminum body.</p>
-      <div class="links"><a class="link" href="#p-water-flosser">Learn more</a><a class="link" href="#p-water-flosser">Buy for $89</a></div>
+      <div class="links"><a class="link" href="#p-water-flosser">Shop now, $89</a></div>
       <div class="art">${pic(byId('water-flosser'),'Graphite')}</div>
     </div>
   </section>
@@ -647,11 +782,11 @@ function viewHome(){
   </section>
 
   <section class="wrap section">
-    <div class="section-head"><div style="display:grid;gap:8px"><h2 class="h-l">#IVORIroutine</h2><p class="lede">Show us your counter on Instagram or TikTok. Shoppable customer photos arrive at launch.</p></div></div>
+    <div class="section-head"><div style="display:grid;gap:8px"><h2 class="h-l">#IVORIroutine</h2><p class="lede">Show us your counter and tag @ivori.care. We share our favourites every week.</p><div class="social">${SOCIAL.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div></div>
     <div class="ugc">
-      <div>${LIFE.counter?photo(LIFE.counter,'IVORI products on a bathroom counter'):art('stand')}</div>
-      <div>${LIFE.travel?photo(LIFE.travel,'IVORI travel kit in an open bag'):art('box')}</div>
-      <div>${LIFE.hands?photo(LIFE.hands,'Hands squeezing an IVORI aluminum toothpaste tube'):art('tube')}</div>
+      <div>${photo(LIFE.counter,LIFE_ALT.counter)}</div>
+      <div>${photo(LIFE.travel,LIFE_ALT.travel)}</div>
+      <div>${photo(LIFE.hands,LIFE_ALT.hands)}</div>
       <div>${pic(byId('toothpaste-tablets'))}</div>
     </div>
   </section>
@@ -718,7 +853,8 @@ function viewProduct(p){
     <nav class="crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="#home">Home</a> / <a href="#shop" data-cat="${p.cat}">${p.cat}</a> / ${p.name}</nav>
     <div class="pdp">
       <div class="gallery">
-        <div class="shot" id="mainShot">${pic(p,o[0],p.name+', '+o[0])}</div>
+        <div class="shot" id="mainShot">${pic(p,o[0])}</div>
+        ${extraShots(p)}
         <div class="shot">${photo(LIFE[lk],LIFE_ALT[lk])}<span class="lbl">In use</span></div>
         <div class="shot wide" style="background:var(--metal-dark);display:grid;place-items:center;color:#EEF0F2;text-align:center;padding:24px"><div style="display:grid;gap:6px"><span style="font-weight:100;letter-spacing:.42em;font-size:28px">IVORI</span><span style="color:#C3C8CE;font-size:14px">${p.inside.Pack}</span></div></div>
       </div>
@@ -737,7 +873,7 @@ function viewProduct(p){
           <label class="radio"><input type="radio" name="ptype" value="once" ${sel.sub?'':'checked'}><span class="row"><span>One-time purchase</span><span>${money(base)}</span></span></label>
         </div>`:''}
         <button class="btn block" id="addBtn">Add to bag</button>
-        <div class="ship-note"><span>Free shipping over $60. Ships across Canada in 2 to 5 business days.</span><span>${p.sub?'Skip, pause or cancel your subscription anytime.':'Free returns within 30 days on unused items.'}</span></div>
+        <div class="ship-note"><span>Free shipping over $60, otherwise $8. Ships across Canada in 2 to 5 business days. <a href="#shipping">Details</a></span><span>${p.sub?'Skip, pause or cancel your subscription anytime.':'Free returns within 30 days on unused items.'}</span></div>
         ${insideCard(p)}
         <div>
           <details open><summary>How to use</summary><div class="body"><p>${p.use}</p></div></details>
@@ -745,12 +881,22 @@ function viewProduct(p){
           <details><summary>Shipping and returns</summary><div class="body"><p>All prices in Canadian dollars, with no duties because we ship within Canada.</p><p>Unopened items can be returned free within 30 days.</p></div></details>
           <details><summary>Reviews</summary><div class="body"><p>Reviews open at launch.</p></div></details>
         </div>
+        <div class="share" aria-label="Share this product"><span>Share</span>
+          <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(location.href)}&description=${encodeURIComponent('IVORI '+p.name)}" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Facebook</a>
+          <button type="button" id="copyLink">Copy link</button>
+        </div>
       </div>
     </div>
     <div class="section-head" style="margin-top:40px"><h2 class="h-m">Complete your routine</h2></div>
     <div class="grid">${related.map(card).join('')}</div>
   </section>`;
 }
+
+/* ---------- Analytics events (GA4) ---------- */
+function track(name,params){if(window.gtag)gtag('event',name,Object.assign({currency:'CAD'},params||{}));}
+function gaItem(id,opt,sub,qty,price){const p=byId(id);return {item_id:id,item_name:p.name,item_category:p.cat||'',item_variant:(p.options[opt]||[''])[0]+(sub?' (subscription)':''),price:price,quantity:qty||1};}
+function bagItems(){return state.bag.map(i=>gaItem(i.id,i.opt,i.sub,i.qty,unit(i)));}
 
 function totals(){
   let sub=0,subSave=0,onceSub=0,count=0;
@@ -768,7 +914,7 @@ function viewCheckout(){
     <div class="checkout">
       <form class="co-form" id="coForm" novalidate>
         <p class="proto">This is a website prototype. No payment is taken and no order is shipped.</p>
-        <fieldset><legend>Contact</legend><div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required></div></fieldset>
+        <fieldset><legend>Contact</legend>${state.user?`<p class="hint" style="font-size:14px;color:var(--ash)">Signed in as ${esc(state.user.name)}. This order will appear in <a href="#account">your account</a>.</p>`:`<p style="font-size:14px;color:var(--ash)">Have an account? <a href="#account">Sign in</a> for faster checkout, or continue as a guest.</p>`}<div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required value="${state.user?esc(state.user.email):''}"></div></fieldset>
         <fieldset><legend>Shipping address</legend>
           <div class="two"><div class="field"><label for="coFirst">First name</label><input id="coFirst" autocomplete="given-name" required></div><div class="field"><label for="coLast">Last name</label><input id="coLast" autocomplete="family-name" required></div></div>
           <div class="field"><label for="coAddr">Street address</label><input id="coAddr" autocomplete="street-address" required></div>
@@ -781,6 +927,9 @@ function viewCheckout(){
           <label class="radio"><input type="radio" name="ship" value="exp"><span class="row"><span>Express · 1 to 2 business days</span><span>$16</span></span></label>
         </fieldset>
         <fieldset><legend>Payment</legend>
+          <div class="secure"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure, encrypted checkout</b>
+          <span>In the live store, payments are processed by Shopify Payments over an encrypted HTTPS connection. IVORI never sees or stores your full card number. <a href="#privacy">How we protect you</a></span>
+          <span class="paychips" aria-label="Accepted payment methods"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span></span></div>
           <div class="field"><label for="coCard">Card number</label><input id="coCard" inputmode="numeric" autocomplete="cc-number" placeholder="Prototype: any number works"></div>
           <div class="two"><div class="field"><label for="coExp">Expiry</label><input id="coExp" autocomplete="cc-exp" placeholder="MM / YY"></div><div class="field"><label for="coCvc">Security code</label><input id="coCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"></div></div>
         </fieldset>
@@ -822,7 +971,114 @@ function viewRefills(){
     </div>
   </section>`;
 }
-function viewDone(n){return `<section class="wrap done"><span class="kicker">Order ${n}</span><h1 class="h-l">Thank you. Your switch is on its way.</h1><p class="lede">In the live store you would get a confirmation email with tracking and your subscription schedule. This prototype stops here.</p><a class="btn" href="#home">Back to home</a></section>`}
+function pageHead(crumb,title,lede){return `<div class="shop-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / ${crumb}</nav><h1 class="h-l">${title}</h1>${lede?`<p class="lede">${lede}</p>`:''}</div>`}
+function viewAccount(){
+  const u=state.user;
+  if(!u)return `<section class="wrap">${pageHead('Account','Your account','Sign in to see your orders and manage refill subscriptions.')}
+    <p class="proto" style="margin-bottom:20px">Prototype: your account is saved only in this browser. Passwords are never stored.</p>
+    <div class="acct">
+      <div class="panel"><h2>Sign in</h2>
+        <form id="signinForm" novalidate>
+          <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="siPass">Password</label><input id="siPass" type="password" autocomplete="current-password" required></div>
+          <p class="err" id="siErr" role="alert"></p>
+          <button class="btn block" type="submit">Sign in</button>
+        </form></div>
+      <div class="panel"><h2>Create an account</h2><p class="hint">Track orders, skip or pause refills and check out faster.</p>
+        <form id="signupForm" novalidate>
+          <div class="field"><label for="suName">First name</label><input id="suName" autocomplete="given-name" required></div>
+          <div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="suPass">Password</label><input id="suPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="suHint"></div>
+          <p class="hint" id="suHint">At least 8 characters.</p>
+          <p class="err" id="suErr" role="alert"></p>
+          <button class="btn block" type="submit">Create account</button>
+        </form></div>
+    </div></section>`;
+  const subs=[];state.orders.forEach(o=>o.items.filter(i=>i.sub).forEach(i=>subs.push({...i,order:o.n})));
+  return `<section class="wrap">${pageHead('Account','Hi, '+esc(u.name),'Signed in as '+esc(u.email)+'.')}
+    <div class="acct">
+      <div class="panel"><h2>Orders</h2>
+        ${state.orders.length?state.orders.slice().reverse().map(o=>`<div class="order"><span>${o.n}</span><span>${money2(o.total)}</span><small>${o.date} · ${o.items.reduce((a,i)=>a+i.qty,0)} item(s): ${o.items.map(i=>esc(byId(i.id).name)).join(', ')}</small></div>`).join(''):'<p class="hint">No orders yet. <a href="#shop" data-nav="all">Start shopping</a></p>'}
+      </div>
+      <div class="panel"><h2>Refill subscriptions</h2>
+        ${subs.length?subs.map((i,k)=>`<div class="order"><span>${esc(byId(i.id).name)}</span><span>${money2(unit(i))}</span><small>${esc(byId(i.id).options[i.opt][0])} · ${FREQ[i.freq].toLowerCase()} · <span data-subst="${k}">Active</span> · <button class="textbtn" data-skip="${k}">Skip next</button> <button class="textbtn" data-pause="${k}">Pause</button></small></div>`).join(''):'<p class="hint">No subscriptions yet. Choose "Subscribe and save 15%" on any toothpaste, floss or mouthwash.</p>'}
+      </div>
+      <div class="panel"><h2>Details</h2><p class="hint">Name: ${esc(u.name)}<br>Email: ${esc(u.email)}<br>Member since ${u.since}</p><button class="btn ghost" id="signOut">Sign out</button></div>
+      <div class="panel"><h2>Need help?</h2><p class="hint">Questions about an order or a refill? Email <a href="mailto:hello@ivori.ca">hello@ivori.ca</a> and we reply within one business day.</p><a class="link" href="#shipping">Shipping, returns and FAQ</a></div>
+    </div></section>`;
+}
+function viewJournal(){
+  return `<section class="wrap">${pageHead('Journal','Journal','Guides for a simpler, lower-waste routine.')}
+    <div class="jgrid">${JOURNAL.map(j=>`<a class="jcard" href="#j-${j.slug}"><div class="img">${photo(LIFE[j.img]||j.img,LIFE_ALT[j.img]||ALT['daily-toothpaste'])}</div><span class="kicker">${j.read}</span><h3>${j.title}</h3><p>${j.dek}</p></a>`).join('')}
+    <a class="jcard" href="#home" data-scroll="video"><div class="img">${photo('media/ivori-routine-poster.jpg','Still from the IVORI routine video showing the Switch Kit','78% 50%')}</div><span class="kicker">Video · 1 minute</span><h3>The IVORI routine</h3><p>Every piece in one minute, with captions.</p></a></div></section>`;
+}
+function viewArticle(j){
+  const more=JOURNAL.filter(x=>x!==j).slice(0,3);
+  return `<section class="wrap"><div class="page" style="max-width:820px">
+    <nav class="crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="#home">Home</a> / <a href="#journal">Journal</a></nav>
+    <span class="kicker" style="display:block;margin-top:18px">${j.read}</span><h1 class="h-l" style="margin:8px 0 12px">${j.title}</h1><p class="lede">${j.dek}</p>
+    <div class="article-hero">${photo(LIFE[j.img]||j.img,LIFE_ALT[j.img]||ALT['daily-toothpaste'])}</div>${j.body}</div>
+    <div class="section-head"><h2 class="h-m">More from the Journal</h2></div>
+    <div class="jgrid">${more.map(x=>`<a class="jcard" href="#j-${x.slug}"><div class="img">${photo(LIFE[x.img]||x.img,LIFE_ALT[x.img]||ALT['daily-toothpaste'])}</div><span class="kicker">${x.read}</span><h3>${x.title}</h3></a>`).join('')}</div></section>`;
+}
+function viewShipping(){
+  return `<section class="wrap">${pageHead('Shipping and returns','Shipping, returns and pricing','Everything ships from Canada, priced in Canadian dollars.')}
+  <div class="page">
+    <h2>Shipping rates</h2>
+    <table class="rates"><thead><tr><th>Method</th><th>Delivery time</th><th>Cost</th></tr></thead><tbody>
+      <tr><td>Standard</td><td>2 to 5 business days</td><td>$8, free on orders over $60</td></tr>
+      <tr><td>Express</td><td>1 to 2 business days</td><td>$16</td></tr>
+      <tr><td>Refill subscriptions</td><td>2 to 5 business days</td><td>Free when the order is over $60</td></tr></tbody></table>
+    <p style="margin-top:12px">We ship to every province and territory. Sales tax (GST, HST or GST plus PST) is added at checkout based on your shipping address. No duties, because nothing crosses a border.</p>
+    <h2>Returns</h2>
+    <p>Unopened items can be returned free within 30 days. Email <a href="mailto:hello@ivori.ca">hello@ivori.ca</a> with your order number and we send a prepaid label. Opened toothpaste, tablets, floss and mouthwash can't be resold for hygiene reasons, so they can't be returned. If something arrives damaged, tell us within 14 days and we replace it.</p>
+    <h2>How we price</h2>
+    <ul><li><b>Pay for the metal once.</b> Tubes, tins, bottles and cases cost more up front because they are built to keep.</li>
+    <li><b>Refills cost less.</b> Refill pouches and spools are priced below the first purchase because there is no new container.</li>
+    <li><b>Subscribe and save 15%.</b> Regular refills help us plan stock, so we pass the savings on.</li>
+    <li><b>Kits save more.</b> The Switch Kit is $79 instead of $108 when bought separately.</li>
+    <li><b>Free shipping over $60.</b> Set just above the price of a starter order, so most first orders and the Switch Kit ship free.</li></ul>
+    <h2>Discount codes</h2>
+    <p>Codes such as IVORI10 apply to one-time items. Subscriptions already save 15%, so codes and subscription savings never stack on the same item. One code per order.</p>
+    <h2>FAQ</h2>
+    <details><summary>Can I change my refill schedule?</summary><div class="body"><p>Yes. Skip, pause or cancel from <a href="#account">your account</a> at any time, with no fees.</p></div></details>
+    <details><summary>What happens to the empties?</summary><div class="body"><p>Every third refill comes with a free return label. We recycle the aluminum and steel.</p></div></details>
+    <details><summary>Is your toothpaste fluoride-free?</summary><div class="body"><p>Yes. If you are at higher risk of cavities, ask your dentist whether a fluoride toothpaste is right for you.</p></div></details>
+    <details><summary>Do you ship outside Canada?</summary><div class="body"><p>Not yet. We plan to add the United States after launch.</p></div></details>
+  </div></section>`;
+}
+function viewPrivacy(){
+  return `<section class="wrap">${pageHead('Privacy and security','Privacy and security','How we keep your payments, account and data safe.')}
+  <div class="page">
+    <h2>Secure payments</h2>
+    <p>In the live store, checkout runs on Shopify. Payments go through Shopify Payments, which is certified to PCI DSS Level 1, the highest standard for handling card data. Card details are encrypted and sent straight to the payment processor. IVORI never sees or stores your full card number.</p>
+    <h2>Encrypted connection</h2>
+    <p>Every page is served over HTTPS with TLS encryption, so information you type, like your address or password, can't be read in transit. Look for the lock icon in your browser's address bar.</p>
+    <h2>Your account</h2>
+    <ul><li>Passwords are stored only as secure hashes by our platform, never as plain text.</li><li>You can turn on two-step verification once accounts launch.</li><li>We will never ask for your password or card number by email, text or social media message.</li></ul>
+    <h2>What we collect and why</h2>
+    <p>We collect your name, email and shipping address to fulfil orders, and your order history to run refill subscriptions. We use Google Analytics to understand which pages are visited, so we can improve the site. It uses cookies and does not tell us who you are. We do not sell your personal information.</p>
+    <h2>Your rights</h2>
+    <p>We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). You can ask to see, correct or delete your information at any time by emailing <a href="mailto:privacy@ivori.ca">privacy@ivori.ca</a>.</p>
+    <h2>On social media</h2>
+    <p>Our only official accounts are listed in the site footer. We will never DM you asking for payment or to claim a prize. If you see an account pretending to be IVORI, please report it to us.</p>
+    <p class="proto" style="margin-top:28px">Prototype note: this demo site takes no payments. The account feature stores a name and email in your browser only.</p>
+  </div></section>`;
+}
+function viewAbout(){
+  return `<section class="wrap">${pageHead('About','About IVORI','Natural oral care in metal you keep, made for Canada.')}
+  <div class="page">
+    <p>IVORI started with a simple question: why are the products we use most often, twice a day, every day, also some of the most wasteful? A plastic tube, a plastic brush and a plastic floss case get thrown away every few weeks.</p>
+    <p>We designed a routine where the containers are metal you keep, and only what runs out gets refilled. The formulas are simple, the ingredients are listed in plain words, and refills arrive on your schedule.</p>
+    <h2>What we stand for</h2>
+    <ul><li><b>Keep the metal.</b> Aluminum and steel that last for years and are endlessly recyclable.</li><li><b>Clear ingredients.</b> No SLS, parabens, microplastics or artificial dyes.</li><li><b>Easy to stick with.</b> Refills you can skip, pause or cancel anytime.</li></ul>
+    <h2>Why silver and glacier blue</h2>
+    <p>Our colours come from the materials. Brushed silver and graphite reflect the metal itself and read as clean and premium. A soft glacier blue adds calm and freshness, the feeling of a clean mouth. Burgundy appears only on limited drops, so they stand out.</p>
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:hello@ivori.ca">hello@ivori.ca</a> and we reply within one business day. Follow along on ${SOCIAL.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</p>
+  </div></section>`;
+}
+function viewDone(n){return `<section class="wrap done"><span class="kicker">Order ${n}</span><h1 class="h-l">Thank you. Your switch is on its way.</h1><p class="lede">In the live store you would get a confirmation email with tracking and your subscription schedule.${state.user?' You can see this order in your account.':''}</p><div class="hero-ctas" style="justify-content:center">${state.user?'<a class="btn" href="#account">View your account</a>':''}<a class="btn ghost" href="#home">Back to home</a></div></section>`}
 
 /* ---------- Bag ---------- */
 function renderBag(){
@@ -853,16 +1109,29 @@ function route(){
   const h=location.hash.slice(1)||'home',main=$('#main');
   closeBag();$('#navLinks').classList.remove('open');
   if(h==='shop'){main.innerHTML=viewShop();$('#sort').value=state.sort;renderResults();}
-  else if(h.startsWith('p-')&&byId(h.slice(2)))main.innerHTML=viewProduct(byId(h.slice(2)));
-  else if(h==='checkout'){main.innerHTML=viewCheckout();if(state.bag.length)renderSummary();}
+  else if(h.startsWith('p-')&&byId(h.slice(2))){const p=byId(h.slice(2));main.innerHTML=viewProduct(p);track('view_item',{value:p.options[0][1],items:[gaItem(p.id,0,false,1,p.options[0][1])]});}
+  else if(h==='checkout'){main.innerHTML=viewCheckout();if(state.bag.length){renderSummary();track('begin_checkout',{value:totals().net,coupon:state.code||undefined,items:bagItems()});}}
   else if(h==='refills')main.innerHTML=viewRefills();
+  else if(h==='account')main.innerHTML=viewAccount();
+  else if(h==='journal')main.innerHTML=viewJournal();
+  else if(h.startsWith('j-')&&JOURNAL.find(j=>j.slug===h.slice(2)))main.innerHTML=viewArticle(JOURNAL.find(j=>j.slug===h.slice(2)));
+  else if(h==='shipping')main.innerHTML=viewShipping();
+  else if(h==='privacy')main.innerHTML=viewPrivacy();
+  else if(h==='about')main.innerHTML=viewAbout();
   else if(h==='order-placed')main.innerHTML=viewDone(state.lastOrder||'IVR-10421');
-  else main.innerHTML=viewHome();
-  window.scrollTo(0,0);
+  else{main.innerHTML=viewHome();loadTranscript();}
+  renderAcctBtn();
+  if(scrollToVideo){scrollToVideo=false;setTimeout(()=>{const v=document.querySelector('.video');if(v)v.scrollIntoView()},0)}else window.scrollTo(0,0);
   document.title=h==='home'?'IVORI Oral Care':((main.querySelector('h1')||{}).textContent||'IVORI')+' · IVORI';
   if(window.gtag)gtag('event','page_view',{page_location:location.href,page_path:location.pathname+location.hash,page_title:document.title});
 }
 window.addEventListener('hashchange',route);
+let scrollToVideo=false;
+function renderAcctBtn(){const b=$('#acctBtn'),u=state.user;b.setAttribute('aria-label',u?'Your account, signed in as '+u.name:'Sign in or create an account');b.innerHTML=u?`<span class="initial">${esc(u.name[0].toUpperCase())}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}
+let transcriptHTML='';
+function loadTranscript(){const t=$('#transcript');if(!t)return;if(transcriptHTML){t.innerHTML=transcriptHTML;return}
+  fetch('media/ivori-routine.vtt').then(r=>r.ok?r.text():Promise.reject()).then(v=>{transcriptHTML=v.split(/\n\n+/).map(b=>b.split('\n').filter(l=>l&&!/-->|^WEBVTT|^\d+$/.test(l)).join(' ')).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');const t2=$('#transcript');if(t2)t2.innerHTML=transcriptHTML}).catch(()=>{const t2=$('#transcript');if(t2)t2.innerHTML='<p>Transcript unavailable.</p>'})}
+function renderSocial(){$('#footSocial').innerHTML=SOCIAL.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}
 
 /* ---------- Events ---------- */
 function resetFilters(){state.filters.cat.clear();state.filters.tags.clear();state.query=''}
@@ -878,8 +1147,15 @@ document.addEventListener('click',e=>{
   if(ob){const id=curId();state.sel[id].opt=+ob.dataset.opt;const y=window.scrollY;$('#main').innerHTML=viewProduct(byId(id));window.scrollTo(0,y);return;}
   if(e.target.closest('#addBtn')){const id=curId(),p=byId(id),s=state.sel[id],sub=p.sub&&s.sub;
     const ex=state.bag.find(i=>i.id===id&&i.opt===s.opt&&i.sub===sub&&(!sub||i.freq===s.freq));
-    ex?ex.qty++:state.bag.push({id,opt:s.opt,sub,freq:sub?s.freq:null,qty:1});save();openBag();return;}
+    ex?ex.qty++:state.bag.push({id,opt:s.opt,sub,freq:sub?s.freq:null,qty:1});
+    {const it=ex||state.bag[state.bag.length-1],pr=unit(it);track('add_to_cart',{value:pr,items:[gaItem(id,s.opt,sub,1,pr)]});}
+    save();openBag();return;}
   if(e.target.closest('#bagBtn')){openBag();return;}
+  if(e.target.closest('[data-scroll="video"]')){e.preventDefault();scrollToVideo=true;location.hash==='#home'||location.hash===''?route():location.hash='home';return;}
+  if(e.target.closest('#copyLink')){const b=e.target.closest('#copyLink');(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>{b.textContent='Link copied'},()=>{b.textContent='Copy failed'});track('share',{method:'copy_link',item_id:curId()});return;}
+  if(e.target.closest('#signOut')){store.set('ivori-user-last',state.user);state.user=null;store.set('ivori-user',null);route();return;}
+  const sk=e.target.closest('[data-skip],[data-pause]');
+  if(sk){const k=sk.dataset.skip??sk.dataset.pause;const st=document.querySelector(`[data-subst="${k}"]`);if(st)st.textContent=sk.dataset.skip!==undefined?'Next delivery skipped':'Paused';return;}
   if(e.target.closest('#closeBag')||e.target.id==='scrim'){closeBag();return;}
   const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),rm=e.target.closest('[data-rm]');
   if(inc){state.bag[inc.dataset.inc].qty++;save();renderBag();return;}
@@ -904,13 +1180,28 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='codeForm'){const v=$('#codeIn').value.trim().toUpperCase();
     if(CODES[v]){state.code=v;state.codeMsg='';}else state.codeMsg=v?`“${v}” isn't a valid code. Try IVORI10.`:'Enter a code first.';
     save();renderBag();state.codeMsg='';$('#codeIn').focus();}
-  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();$('#newsNote').textContent=/^\S+@\S+\.\S+$/.test(v)?"You're on the list. (Prototype: no email is stored.)":'Enter a valid email address, like you@example.com.';}
+  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();const ok=/^\S+@\S+\.\S+$/.test(v);$('#newsNote').textContent=ok?"You're on the list. (Prototype: no email is stored.)":'Enter a valid email address, like you@example.com.';if(ok)track('sign_up',{method:'newsletter'});}
+  const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
+  if(e.target.id==='signupForm'){const n=$('#suName').value.trim(),em=$('#suEmail').value.trim(),pw=$('#suPass').value;
+    $('#suErr').textContent=!n?'Enter your first name.':!okEmail(em)?'Enter a valid email address.':pw.length<8?'Use a password of at least 8 characters.':'';
+    if($('#suErr').textContent)return;
+    state.user={name:n,email:em,since:new Date().toLocaleDateString('en-CA',{month:'long',year:'numeric'})};store.set('ivori-user',state.user);track('sign_up',{method:'account'});route();return;}
+  if(e.target.id==='signinForm'){const em=$('#siEmail').value.trim(),pw=$('#siPass').value;
+    $('#siErr').textContent=!okEmail(em)?'Enter a valid email address.':!pw?'Enter your password.':'';
+    if($('#siErr').textContent)return;
+    const prev=store.get('ivori-user-last',null);
+    state.user={name:prev&&prev.email===em?prev.name:em.split('@')[0].replace(/^./,c=>c.toUpperCase()),email:em,since:prev&&prev.email===em?prev.since:new Date().toLocaleDateString('en-CA',{month:'long',year:'numeric'})};
+    store.set('ivori-user',state.user);track('login',{method:'email'});route();return;}
   if(e.target.id==='coForm'){const missing=[...e.target.querySelectorAll('[required]')].filter(i=>!i.value.trim());
     e.target.querySelectorAll('[required]').forEach(i=>i.removeAttribute('aria-invalid'));
     if(missing.length){$('#coErr').textContent='Fill in the highlighted fields to place your order.';missing.forEach(i=>i.setAttribute('aria-invalid','true'));missing[0].focus();return;}
-    state.lastOrder='IVR-'+(10000+Math.floor(Math.random()*89999));state.bag=[];state.code='';save();renderBag();location.hash='order-placed';}
+    state.lastOrder='IVR-'+(10000+Math.floor(Math.random()*89999));
+    {const t=totals(),prov=$('#coProv').value,exp=document.querySelector('input[name=ship]:checked').value==='exp',ship=exp?16:(t.net>=FREE_SHIP?0:8),total=Math.round((t.net+ship)*(1+PROV[prov][1]/100)*100)/100;
+     track('purchase',{transaction_id:state.lastOrder,value:Math.round(t.net*100)/100,shipping:ship,tax:Math.round((total-t.net-ship)*100)/100,coupon:state.code||undefined,items:bagItems()});
+     state.orders.push({n:state.lastOrder,date:new Date().toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'}),total,items:state.bag.map(i=>({...i}))});store.set('ivori-orders',state.orders);}
+    state.bag=[];state.code='';save();renderBag();location.hash='order-placed';}
 });
-renderBag();route();
+renderBag();renderSocial();route();
 </script>
 </body>
 </html>
