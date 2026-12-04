@@ -255,6 +255,24 @@ p{margin:0}
 /* Newsletter + footer */
 .news{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-top:1px solid var(--line);padding-top:56px}
 .news form{display:flex;gap:10px;flex-wrap:wrap}
+.community{margin-top:0;background:radial-gradient(120% 140% at 50% 0%,#3D6779 0%,#253540 55%,#16191C 100%);color:#EEF0F2;padding-block:112px 104px;text-align:center}
+.community-inner{display:grid;justify-items:center;gap:20px}
+.community .kicker{color:var(--glacier)}
+.community-title{font-size:clamp(44px,7vw,96px);font-weight:100;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.community-lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#D3DCE2;max-width:46ch}
+.community-form{display:flex;width:min(560px,100%);margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px;backdrop-filter:blur(6px)}
+.community-form:focus-within{border-color:#fff}
+.community-form input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:17px;padding:12px 18px;outline:none}
+.community-form input::placeholder{color:#B9C6CE}
+.community-form button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.community-form button:hover{background:var(--glacier-soft)}
+.community-form button svg{width:20px;height:20px}
+.community-note{min-height:1.5em;font-size:15px;color:#fff}
+.community-fine{font-size:14px;color:#AAB7BF;max-width:56ch}
+.community-fine a{color:#fff}
+.community-social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.community-social a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px;font-size:14px}
+.community-social a:hover{background:rgba(255,255,255,.1)}
 .field{display:grid;gap:6px;flex:1;min-width:200px}
 .field label{font-size:13px;font-weight:500}
 .field input,.field select{height:48px;border:1px solid #B9BEC5;border-radius:var(--radius);background:#fff;padding:0 14px}
@@ -263,6 +281,7 @@ p{margin:0}
 .note{font-size:14px;color:var(--glacier-deep);font-weight:500}
 @media (max-width:860px){.news{grid-template-columns:1fr}}
 footer{margin-top:96px;background:var(--silver);padding:56px 0 32px;font-size:14px}
+main:has(> .community:last-child)+footer{margin-top:0}
 .foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
 .foot h4{margin:0 0 12px;font-size:13px;font-weight:500}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -868,14 +887,21 @@ function viewHome(){
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:72px"><div class="news">
-    <div style="display:grid;gap:10px"><h2 class="h-m">First to know about new drops</h2><p style="color:var(--ash)">Limited flavours, restocks and early access. One or two emails a month.</p></div>
-    <form id="newsForm" novalidate>
-      <div class="field"><label for="newsEmail">Email address</label><input id="newsEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-      <button class="btn" type="submit" style="align-self:end">Sign up</button>
-      <p class="note" id="newsNote" role="status" style="flex-basis:100%"></p>
-    </form>
-  </div></section>`;
+  <section class="community" aria-labelledby="joinHead">
+    <div class="wrap community-inner">
+      <span class="kicker">The IVORI community</span>
+      <h2 class="community-title" id="joinHead">Join the community</h2>
+      <p class="community-lede">Sign up for 10% off your first order, plus early access to limited drops, restock alerts and members-only offers. One or two emails a month.</p>
+      <form id="newsForm" class="community-form" novalidate>
+        <label for="newsEmail" class="sr">Email address</label>
+        <input id="newsEmail" type="email" autocomplete="email" placeholder="Enter your email">
+        <button type="submit" aria-label="Join the community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="community-note" id="newsNote" role="status"></p>
+      <p class="community-fine">Unsubscribe anytime with the link in any email, or write to <a href="mailto:hello@ivori.ca">hello@ivori.ca</a>. See our <a href="#privacy">privacy policy</a>.</p>
+      <div class="community-social">${SOCIAL.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">Follow on ${n}</a>`).join('')}</div>
+    </div>
+  </section>`;
 }
 
 function filtered(){
@@ -1282,7 +1308,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='codeForm'){const v=$('#codeIn').value.trim().toUpperCase();
     if(CODES[v]){state.code=v;state.codeMsg='';}else state.codeMsg=v?`“${v}” isn't a valid code. Try IVORI10.`:'Enter a code first.';
     save();renderBag();state.codeMsg='';$('#codeIn').focus();}
-  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();const ok=/^\S+@\S+\.\S+$/.test(v);$('#newsNote').textContent=ok?"You're on the list. Watch your inbox for the next drop.":'Enter a valid email address, like you@example.com.';if(ok)track('sign_up',{method:'newsletter'});}
+  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();const ok=/^\S+@\S+\.\S+$/.test(v);$('#newsNote').innerHTML=ok?"Welcome to IVORI. Use code <b>IVORI10</b> for 10% off your first order.":'Enter a valid email address, like you@example.com.';if(ok)$('#newsEmail').value='';if(ok)track('sign_up',{method:'newsletter'});}
   const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
   if(e.target.id==='signupForm'){const n=$('#suName').value.trim(),em=$('#suEmail').value.trim(),pw=$('#suPass').value;
     $('#suErr').textContent=!n?'Enter your first name.':!okEmail(em)?'Enter a valid email address.':pw.length<8?'Use a password of at least 8 characters.':'';
