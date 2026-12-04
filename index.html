@@ -152,7 +152,7 @@ p{margin:0}
 .card-img img{transition:transform .35s ease}
 .card-img:has(img),.shot:has(img),.thumb:has(img){padding:0}
 .badge{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;z-index:1}
-.badge.drop{background:var(--burgundy);color:#fff}
+.badge.limited{background:var(--burgundy);color:#fff}
 .card-name{font-weight:500}
 .card-meta{display:flex;justify-content:space-between;gap:10px;color:var(--ash);font-size:14px}
 .card-price{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -647,7 +647,7 @@ const unit=i=>{const p=byId(i.id),base=p.options[i.opt][1];return i.sub?Math.rou
 
 /* ---------- Pieces ---------- */
 function card(p){
-  const b=p.drop?'<span class="badge drop">Limited drop</span>':(p.tag?`<span class="badge">${p.tag}</span>`:'');
+  const b=p.drop?'<span class="badge limited">Limited drop</span>':(p.tag?`<span class="badge">${p.tag}</span>`:'');
   return `<a class="card" href="#p-${p.id}">
     <div class="card-img">${b}${pic(p,p.options[0][0])}</div>
     <div class="card-name">${p.name}</div>
