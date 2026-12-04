@@ -466,12 +466,12 @@ const PROV={AB:['Alberta',5],BC:['British Columbia',12],MB:['Manitoba',12],NB:['
 /* Photos: add files to images/ and list them here, e.g. 'daily-toothpaste':'images/toothpaste.jpg'. Products without a photo show a drawing. */
 const IMAGES={
   'daily-toothpaste':'images/toothpaste.jpg','toothpaste-tablets':'images/tablets.jpg',
-  'silk-floss':'images/floss.jpg','tongue-scraper':'images/scraper.jpg','aluminum-toothbrush':'images/toothbrush.jpg',
-  'water-flosser':'images/waterflosser.jpg','brush-stand':'images/stand-front.jpg',
+  'silk-floss':'images/floss-angle.jpg','tongue-scraper':'images/scraper.jpg','aluminum-toothbrush':'images/toothbrush.jpg',
+  'water-flosser':'images/waterflosser.jpg','brush-heads':'images/heads.jpg','brush-stand':'images/stand-front.jpg',
   'travel-kit':'images/travelkit.jpg','switch-kit':'images/switchkit.jpg','black-cherry':'images/blackcherry.jpg'
 };
-const LIFE={counter:'images/life-counter.jpg',travel:'images/life-travel.jpg',hands:'images/life-hands.jpg'};
-const LIFE_ALT={counter:'IVORI toothpaste, brush and stand on a marble bathroom counter',travel:'IVORI travel kit inside an open toiletry bag',hands:'Hands squeezing an IVORI aluminum toothpaste tube over a sink'};
+const LIFE={counter:'images/life-counter.jpg',travel:'images/travelkit-life.jpg',hands:'images/life-hands.jpg'};
+const LIFE_ALT={counter:'IVORI toothpaste, brush and stand on a marble bathroom counter',travel:'Open IVORI travel kit with toothbrush and toothpaste beside a blue toiletry bag on a marble counter',hands:'Hands squeezing an IVORI aluminum toothpaste tube over a sink'};
 const FREQ=['Every month','Every 2 months','Every 3 months'];
 /* Social accounts: update the handles here once the accounts are live. */
 const SOCIAL=[['Instagram','https://www.instagram.com/ivori.care/'],['TikTok','https://www.tiktok.com/@ivori.care'],['Pinterest','https://www.pinterest.com/ivoricare/']];
@@ -479,52 +479,56 @@ const SOCIAL=[['Instagram','https://www.instagram.com/ivori.care/'],['TikTok','h
 const ALT={
   'daily-toothpaste':'Brushed silver IVORI Daily Toothpaste tube standing upright on a soft grey background',
   'toothpaste-tablets':'Open IVORI steel tin full of white toothpaste tablets, with the lid leaning beside it',
-  'silk-floss':'Open IVORI steel floss case showing the floss spool inside, with the lid beside it',
+  'silk-floss':'Open Silk Floss aluminum canister showing the floss spool inside, with the screw lid beside it',
   'tongue-scraper':'U-shaped polished steel IVORI tongue scraper standing on its two ends',
-  'aluminum-toothbrush':'Silver IVORI aluminum toothbrush standing upright with four spare brush heads around its base',
-  'water-flosser':'Slim silver IVORI cordless water flosser next to its brushed aluminum storage case',
+  'aluminum-toothbrush':'Silver IVORI aluminum toothbrush standing upright with four spare heads around its base',
+  'water-flosser':'Silver IVORI water flosser with a clear water tank standing on its aluminum charging base',
+  'brush-heads':'Four IVORI replacement brush heads in a recycled paper box with a window',
   'brush-stand':'IVORI brush and paste stand in brushed aluminum with two slots and an engraved logo',
   'travel-kit':'Closed brushed aluminum IVORI travel case with a small front clasp',
-  'switch-kit':'The IVORI Switch Kit on a metal tray: toothbrush, toothpaste, floss case, tongue scraper and stand',
+  'switch-kit':'The six-piece IVORI Switch Kit: tongue scraper, floss canister, toothbrush and toothpaste in the stand, and the water flosser on its base',
   'black-cherry':'Burgundy IVORI Black Cherry toothpaste tube with a silver cap, limited edition'
 };
 /* Product page photos 2 and 3: [file, alt text, label]. Product shot 1 comes from IMAGES. */
 const GALLERY={
-  'daily-toothpaste':[['images/toothpaste-angle.jpg','Daily Toothpaste tube lying on its side with the cap off, showing the brushed aluminum and threaded neck','Angle'],['images/life-hands.jpg','Hands squeezing Daily Toothpaste over a marble bathroom sink','In use']],
-  'toothpaste-tablets':[['images/tablets-angle.jpg','Closed IVORI tablet tin with three white toothpaste tablets stacked in front','Angle']],
-  'silk-floss':[['images/floss-angle.jpg','Open Silk Floss canister showing the floss spool inside, with the lid beside it','Angle'],['images/floss-life.jpg','Hands pulling a strand of floss from the Silk Floss canister over a marble counter','In use']],
-  'tongue-scraper':[['images/scraper-angle.jpg','Steel tongue scraper lying flat, showing its U shape and engraved handle','Angle'],['images/scraper-life.jpg','Tongue scraper and its aluminum travel case on white marble with eucalyptus leaves','In use']],
+  'daily-toothpaste':[['images/toothpaste-angle.jpg','Daily Toothpaste tube lying on its side with the cap off, showing the threaded neck','Angle'],['images/life-hands.jpg','Hands squeezing Daily Toothpaste over a marble bathroom sink','In use']],
+  'toothpaste-tablets':[['images/tablets-angle.jpg','Closed tablet tin with three white toothpaste tablets stacked in front','Angle'],['images/tablets-life.jpg','Open tablet tin full of tablets on a marble counter with eucalyptus','In use']],
+  'silk-floss':[['images/floss-life.jpg','Hands pulling a strand of floss from the Silk Floss canister over a marble counter','In use'],['images/switchkit-life.jpg','Silk Floss canister on a bathroom counter next to the brush stand and toothbrush','On the counter']],
+  'tongue-scraper':[['images/scraper-angle.jpg','Steel tongue scraper lying flat, showing its U shape and engraved handle','Angle'],['images/scraper-life.jpg','Tongue scraper and its aluminum case on white marble with eucalyptus leaves','With case']],
   'aluminum-toothbrush':[['images/toothbrush-angle.jpg','Aluminum toothbrush with toothpaste on the bristles next to an open Daily Toothpaste tube','Angle'],['images/life-counter.jpg','Aluminum toothbrush and toothpaste in the brush stand on a marble bathroom counter','In use']],
-  'water-flosser':[['images/waterflosser-angle.jpg','Cordless water flosser standing in its aluminum charging base, showing the pressure buttons','Angle']],
+  'brush-heads':[['images/heads-angle.jpg','Aluminum toothbrush standing with four replacement heads laid around it','With the brush']],
+  'water-flosser':[['images/waterflosser-angle.jpg','Water flosser on its charging base, showing the three pressure mode buttons','Angle'],['images/waterflosser-life.jpg','Water flosser on its charging base on a bathroom counter with three spare tips','In use']],
   'brush-stand':[['images/stand-angle.jpg','Empty brush and paste stand at an angle, showing its two slots','Angle'],['images/life-counter.jpg','Brush and paste stand holding a toothbrush and toothpaste on a marble bathroom counter','In use']],
-  'travel-kit':[['images/travelkit-angle.jpg','Open travel kit tin with a toothbrush, small toothpaste tube and floss canister beside it','Angle'],['images/life-travel.jpg','Open travel kit inside a soft blue toiletry bag on a bathroom counter','In use']],
-  'switch-kit':[['images/switchkit-life.jpg','Silk Floss, brush stand, toothbrush and toothpaste from the Switch Kit set up on a marble bathroom counter','In use'],['images/life-counter.jpg','Switch Kit toothbrush and toothpaste in the stand beside a bathroom window','In use']]
+  'travel-kit':[['images/travelkit-angle.jpg','Open travel case beside a travel toothbrush, small toothpaste tube and mini floss canister','Open'],['images/travelkit-life.jpg','Open travel kit beside a blue toiletry bag on a bathroom counter','In use']],
+  'switch-kit':[['images/switchkit-counter.jpg','All six Switch Kit pieces set up on a marble bathroom counter by a window','In use'],['images/switchkit-life.jpg','Silk Floss, brush stand, toothbrush and toothpaste from the Switch Kit on a bathroom counter','On the counter']],
+  'black-cherry':[['images/blackcherry-life.jpg','Black Cherry toothpaste on a marble counter with the toothbrush, floss and water flosser','In use']]
 };
 const JOURNAL=[
  {slug:'switch',title:'How to switch to natural oral care, one piece at a time',img:'counter',read:'4 min read',
   dek:"You don't need to throw anything out. Start with what runs out first.",
   body:`<p>The easiest switch is the one you don't notice. Instead of replacing your whole routine in one weekend, swap each product when it runs out.</p>
   <h2>1. Start with toothpaste</h2><p>It is the product you go through fastest, so it is the quickest win. Finish your current tube, then move to Daily Toothpaste or Toothpaste Tablets.</p>
-  <h2>2. Floss next</h2><p>Most floss comes on a plastic spool in a plastic case. Our Silk Floss sits in a steel case and refills with a paper wrapped spool.</p>
-  <h2>3. Keep your brush until it is worn</h2><p>When the bristles start to spread, switch to the Aluminum Toothbrush. From then on, only the head gets replaced.</p>
+  <h2>2. Floss next</h2><p>Most floss comes on a plastic spool in a plastic case. Our Silk Floss sits in an aluminum canister and refills with a paper-wrapped spool.</p>
+  <h2>3. Keep your brush until it is worn</h2><p>When the bristles start to spread, switch to the Aluminum Toothbrush. From then on, only the head gets replaced, with <a href="#p-brush-heads">Replacement Brush Heads</a>.</p>
   <h2>4. Add the small extras</h2><p>A tongue scraper and a cordless water flosser round out the routine. Both are optional, and both are built to last.</p>
   <h2>5. Put refills on autopilot</h2><p>Once you know how fast you use each product, set a refill schedule so you never run out. You can skip or pause anytime.</p>
-  <p>Prefer to do it all at once? <a href="#p-switch-kit">The Switch Kit</a> has the five core pieces and saves $29.</p>`},
+  <p>Prefer to do it all at once? <a href="#p-switch-kit">The Switch Kit</a> has all six pieces, including the water flosser, and saves $48.</p>`},
  {slug:'refills',title:'Setting up a refill schedule that fits your home',img:'hands',read:'3 min read',
   dek:'How long each product lasts, and how to pick the right frequency.',
   body:`<p>Every refill can arrive every 1, 2 or 3 months. Here is a simple way to choose.</p>
   <table class="rates"><thead><tr><th>Product</th><th>Lasts one person about</th><th>Suggested schedule</th></tr></thead><tbody>
   <tr><td>Daily Toothpaste, 75 ml</td><td>2 months</td><td>Every 2 months</td></tr>
   <tr><td>Toothpaste Tablets, 60</td><td>1 month</td><td>Every month</td></tr>
-  <tr><td>Silk Floss refill</td><td>2 months</td><td>Every 2 months</td></tr></tbody></table>
+  <tr><td>Silk Floss, 30 m</td><td>2 months</td><td>Every 2 months</td></tr>
+  <tr><td>Replacement Brush Heads, 4-pack</td><td>12 months</td><td>Every 12 months</td></tr></tbody></table>
   <h2>Sharing with someone?</h2><p>Two people brushing twice a day will go through a tube in about a month, so move toothpaste to monthly.</p>
   <h2>Change it anytime</h2><p>From your account you can skip a delivery, pause or cancel. Subscriptions save 15% on every order.</p>
   <h2>Send the empties back</h2><p>Every third refill includes a free return label. We recycle the aluminum and steel so it can be made into new packaging.</p>`},
  {slug:'travel',title:'Packing a plastic-free travel kit for carry-on',img:'travel',read:'3 min read',
   dek:'What counts as a liquid at airport security, and what to bring.',
   body:`<p>In Canada, liquids, gels and aerosols in your carry-on must be in containers of 100 ml or less, packed together in one clear bag of about 1 litre. Toothpaste counts as a gel.</p>
-  <h2>What we pack</h2><ul><li>Toothpaste Tablets, which are solid, so they stay out of your liquids bag</li><li>A 25 ml travel tube of Daily Toothpaste, if you prefer paste</li><li>Silk Floss in its steel case</li><li>A folding brush</li></ul>
-  <p>The <a href="#p-travel-kit">Travel Kit</a> holds all of it in one aluminum case, and you can refill it from your products at home before each trip.</p>
+  <h2>What we pack</h2><ul><li>A 25 ml travel tube of Daily Toothpaste, which fits the 100 ml rule</li><li>A mini Silk Floss canister</li><li>A travel toothbrush</li><li>Or Toothpaste Tablets, which are solid, so they stay out of your liquids bag</li></ul>
+  <p>The <a href="#p-travel-kit">Travel Kit</a> comes with the brush, toothpaste and floss in one aluminum case, and you can refill it from your products at home before each trip.</p>
   <p>Rules change, so check the Canadian Air Transport Security Authority (CATSA) website before you fly.</p>`},
  {slug:'ingredients',title:"What's in our toothpaste, in plain words",img:'images/toothpaste.jpg',read:'3 min read',
   dek:'Hydroxyapatite, xylitol and peppermint oil, and what we leave out.',
@@ -538,56 +542,63 @@ const JOURNAL=[
 
 const PRODUCTS=[
  {id:'daily-toothpaste',name:'Daily Toothpaste',shape:'tube',price:14,cat:'Toothpaste',tags:['Subscription','Refillable'],tag:'Bestseller',sub:true,
-  options:[['Glacier Mint, 75 ml',14],['Spearmint, 75 ml',14],['Travel size, 25 ml',7]],
-  blurb:'A smooth, low-foam paste in a fully recyclable aluminum tube. Cool mint without the burn.',
+  options:[['Glacier Mint, 75 ml',14]],
+  blurb:'A smooth, low-foam mint paste in a brushed aluminum tube with a screw cap. Cool and fresh without the burn.',
   inside:{Key:['Hydroxyapatite','Xylitol','Peppermint oil'],Free:['SLS','Parabens','Microplastics','Artificial dyes'],Pack:'Aluminum tube, endlessly recyclable',Lasts:'About 2 months, brushing twice a day'},
   use:'Brush for two minutes, morning and night, with a pea-sized amount.'},
  {id:'toothpaste-tablets',name:'Toothpaste Tablets',shape:'tin',price:16,cat:'Toothpaste',tags:['Subscription','Refillable','Travel'],tag:'',sub:true,
-  options:[['Steel tin with 60 tablets',16],['Refill pouch, 60 tablets',13]],
-  blurb:'Chew, brush, done. Waterless tablets in a steel tin you keep and refill.',
-  inside:{Key:['Hydroxyapatite','Xylitol','Spearmint'],Free:['SLS','Parabens','Water','Plastic'],Pack:'Steel tin, compostable refill pouch',Lasts:'One month, twice a day'},
-  use:'Chew one tablet, let it foam, then brush as normal.'},
+  options:[['Aluminum tin, 60 tablets',16]],
+  blurb:'Chew, brush, done. Waterless mint tablets in a screw-top aluminum tin you keep and refill.',
+  inside:{Key:['Hydroxyapatite','Xylitol','Spearmint'],Free:['SLS','Parabens','Water','Plastic'],Pack:'Aluminum tin with screw lid',Lasts:'One month, twice a day'},
+  use:'Chew one tablet, let it foam, then brush as normal. Subscribers get 60 new tablets to top up the tin.'},
  {id:'silk-floss',name:'Silk Floss',shape:'floss',price:12,cat:'Tools',tags:['Subscription','Refillable','Travel'],tag:'',sub:true,
-  options:[['Steel case with 30 m',12],['Refill 2-pack, 60 m',8]],
-  blurb:'Plant-based, mint-coated floss in a refillable steel case that lives on your counter.',
-  inside:{Key:['Plant-based fibre','Candelilla wax','Mint'],Free:['PFAS','Petroleum wax','Plastic'],Pack:'Steel case, paper refill wrap',Lasts:'About 2 months'},
-  use:'Use about 40 cm, curve it around each tooth and slide gently below the gum line.'},
+  options:[['Aluminum canister, 30 m',12]],
+  blurb:'Plant-based, mint-coated floss in a screw-top aluminum canister. Pull it through the side and cut it on the built-in blade.',
+  inside:{Key:['Plant-based fibre','Candelilla wax','Mint'],Free:['PFAS','Petroleum wax','Plastic'],Pack:'Aluminum canister, paper-wrapped refill spool',Lasts:'About 2 months'},
+  use:'Pull about 40 cm through the side and cut it on the blade. Curve it around each tooth and slide gently below the gum line. To refill, unscrew the lid and drop in a new spool.'},
  {id:'tongue-scraper',name:'Steel Tongue Scraper',shape:'scraper',price:16,cat:'Tools',tags:[],tag:'',sub:false,
-  options:[['Polished steel',16]],
-  blurb:'A simple step for fresher mornings. Surgical-grade stainless steel that lasts for years.',
-  inside:{Key:['Stainless steel'],Free:['Plastic','Coatings'],Pack:'Recycled paper sleeve',Lasts:'Years'},
-  use:'Gently pull from the back of the tongue to the tip 5 to 10 times, then rinse.'},
- {id:'aluminum-toothbrush',name:'Aluminum Toothbrush',shape:'brush',price:28,cat:'Tools',tags:['Refillable'],tag:'Bestseller',sub:false,
-  options:[['Silver, with 2 heads',28],['Graphite, with 2 heads',28],['Replacement heads, 4-pack',14]],
-  blurb:'A weighted aluminum handle you keep for good. Only the soft head gets replaced.',
-  inside:{Key:['Aluminum handle','Soft plant-based bristles'],Free:['Plastic handle'],Pack:'Recycled paper box',Lasts:'Handle for years, heads every 3 months'},
-  use:'Click on a new head every 3 months, or sooner if the bristles spread.'},
+  options:[['Polished steel, with case',16]],
+  blurb:'A simple step for fresher mornings. A U-shaped scraper in polished stainless steel, with an aluminum case to keep it clean.',
+  inside:{Key:['Stainless steel scraper','Aluminum case'],Free:['Plastic','Coatings'],Pack:'Aluminum case, recycled paper sleeve',Lasts:'Years'},
+  use:'Hold both ends, gently pull from the back of the tongue to the tip 5 to 10 times, then rinse.'},
+ {id:'aluminum-toothbrush',name:'Aluminum Toothbrush',shape:'brush',price:32,cat:'Tools',tags:['Refillable'],tag:'Bestseller',sub:false,
+  options:[['Silver, with 4 heads',32]],
+  blurb:'A slim brushed aluminum handle you keep for good, with four click-on heads. Only the soft head gets replaced.',
+  inside:{Key:['Aluminum handle','4 click-on heads','Soft plant-based bristles'],Free:['Plastic handle'],Pack:'Recycled paper box',Lasts:'Handle for years, each head about 3 months'},
+  use:'Click on a new head every 3 months, or sooner if the bristles spread. Order more with Replacement Brush Heads.'},
+ {id:'brush-heads',name:'Replacement Brush Heads',shape:'brush',price:14,cat:'Tools',tags:['Subscription','Refillable'],tag:'New',sub:true,
+  freqs:['Every 6 months','Every 12 months'],
+  options:[['4-pack',14]],
+  blurb:'Four soft click-on heads for the Aluminum Toothbrush, in a plastic-free paper box. Subscribe and they arrive before you need them.',
+  inside:{Key:['4 heads','Soft plant-based bristles','Aluminum base'],Free:['Plastic packaging'],Pack:'Recycled paper box',Lasts:'About a year for one person, changing every 3 months'},
+  use:'Pull the old head straight off and click the new one on. One person: every 12 months. Two people sharing a pack: every 6 months.'},
  {id:'water-flosser',name:'Cordless Water Flosser',shape:'flosser',price:89,cat:'Tools',tags:[],tag:'',sub:false,
-  options:[['Silver',89],['Graphite',89]],
-  blurb:'Three pressure modes, USB-C charging and a travel lock, in a slim aluminum body.',
-  inside:{Key:['Aluminum body','3 pressure modes','USB-C'],Free:['Disposable parts'],Pack:'Recycled paper box',Lasts:'About 30 days per charge'},
-  use:'Fill the tank, lean over the sink and trace along the gum line, one tooth at a time.'},
+  options:[['Silver, with 4 tips',89]],
+  blurb:'A slim aluminum water flosser with a see-through tank, three pressure modes, four tips and a charging base.',
+  inside:{Key:['Aluminum body','Clear water tank','3 pressure modes','4 tips','Charging base'],Free:['Disposable parts'],Pack:'Recycled paper box',Lasts:'About 30 days per charge'},
+  use:'Fill the tank, pick a pressure mode, lean over the sink and trace along the gum line one tooth at a time. Dock it on the base to charge.'},
  {id:'brush-stand',name:'Brush and Paste Stand',shape:'stand',price:34,cat:'Accessories',tags:[],tag:'',sub:false,
-  options:[['Silver',34],['Graphite',34]],
-  blurb:'Holds one brush, one tube and your floss. Weighted so it stays put.',
-  inside:{Key:['Solid aluminum'],Free:['Plastic'],Pack:'Recycled paper box',Lasts:'Years'},
+  options:[['Brushed aluminum',34]],
+  blurb:'Two slots, one for your toothbrush and one for your tube. Solid brushed aluminum, weighted so it stays put.',
+  inside:{Key:['Solid aluminum','2 slots'],Free:['Plastic'],Pack:'Recycled paper box',Lasts:'Years'},
   use:'Rinse under warm water once a week.'},
  {id:'travel-kit',name:'Travel Kit',shape:'box',price:36,cat:'Accessories',also:['Kits'],tags:['Travel'],tag:'',sub:false,
-  options:[['Silver case',36]],
-  blurb:'Travel toothpaste, 20 tablets, floss and a folding brush in a metal case. Carry-on ready.',
-  inside:{Key:['25 ml toothpaste','20 tablets','Floss','Folding brush'],Free:['Plastic case'],Pack:'Aluminum case',Lasts:'About 2 weeks of travel'},
-  use:'Refill the case from your home products before each trip.'},
- {id:'switch-kit',name:'The Switch Kit',shape:'box',price:79,cat:'Kits',tags:[],tag:'Save $29',sub:false,
-  options:[['Silver',79],['Graphite',79]],
-  blurb:'Everything you need to switch: Daily Toothpaste, Silk Floss, Tongue Scraper, Aluminum Toothbrush and the Stand.',
-  inside:{Key:['Daily Toothpaste','Silk Floss','Tongue Scraper','Aluminum Toothbrush','Brush and Paste Stand'],Free:['Plastic'],Pack:'Recycled paper box',Lasts:'Refill what runs out, keep the rest'},
-  use:'Unbox, set up the stand, and start a refill subscription for the toothpaste and floss.'},
+  options:[['Aluminum case',36]],
+  blurb:'A slim aluminum case with a travel toothbrush, a 25 ml Daily Toothpaste and a mini Silk Floss. Carry-on ready.',
+  inside:{Key:['Travel toothbrush','25 ml Daily Toothpaste','Mini Silk Floss','Aluminum case'],Free:['Plastic case'],Pack:'Aluminum case with clasp',Lasts:'About 2 weeks of travel'},
+  use:'Refill the toothpaste and floss from your products at home before each trip. The 25 ml tube fits airport liquid rules.'},
+ {id:'switch-kit',name:'The Switch Kit',shape:'box',price:149,cat:'Kits',tags:[],tag:'Save $48',sub:false,
+  options:[['Six pieces, silver',149]],
+  blurb:'The full IVORI routine in six pieces: Daily Toothpaste, Aluminum Toothbrush with 4 heads, Brush and Paste Stand, Silk Floss, Steel Tongue Scraper and the Cordless Water Flosser.',
+  inside:{Key:['Daily Toothpaste','Aluminum Toothbrush','Brush and Paste Stand','Silk Floss','Tongue Scraper','Cordless Water Flosser'],Free:['Plastic'],Pack:'Recycled paper box',Lasts:'Refill what runs out, keep the rest'},
+  use:'Unbox, set up the stand, and start a refill subscription for the toothpaste and floss. $197 if bought separately.'},
  {id:'black-cherry',name:'Black Cherry Toothpaste',shape:'tube',price:16,cat:'Toothpaste',tags:[],tag:'',sub:false,drop:true,finish:'burgundy',
   options:[['Black Cherry Mint, 75 ml',16]],
   blurb:'Dark cherry with a cool mint finish, in an anodized burgundy tube. Made in a small run.',
   inside:{Key:['Hydroxyapatite','Xylitol','Natural cherry flavour'],Free:['SLS','Parabens','Artificial dyes'],Pack:'Anodized aluminum tube',Lasts:'About 2 months'},
   use:'Brush for two minutes, morning and night.'}
 ];
+const freqOf=p=>p.freqs||FREQ;
 
 /* ---------- Drawings ---------- */
 let gid=0;
@@ -656,7 +667,7 @@ function insideCard(p){
 function viewHome(){
   const best=['switch-kit','daily-toothpaste','aluminum-toothbrush','silk-floss'].map(byId);
   const cats=[['Toothpaste','daily-toothpaste','Paste and tablets'],['Tools','aluminum-toothbrush','Brush, floss, scrape'],['Accessories','brush-stand','For the counter and the road']];
-  const heroArt=LIFE.counter?`<div class="hero-art photo">${photo(LIFE.counter,LIFE_ALT.counter,'40% 50%')}<a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Five pieces, one clean routine. Shop the kit ›</a></div>`
+  const heroArt=LIFE.counter?`<div class="hero-art photo">${photo(LIFE.counter,LIFE_ALT.counter,'40% 50%')}<a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Six pieces, one clean routine. Shop the kit ›</a></div>`
     :`<div class="hero-art" aria-hidden="true">${art('bottle')}${art('tube')}${art('tin')}</div>`;
   return `
   <section class="wrap hero">
@@ -705,16 +716,16 @@ function viewHome(){
     <div class="promo light">
       <span class="kicker">Start here</span>
       <h2 class="h-l">The Switch Kit</h2>
-      <p class="sub">Five pieces. One clean routine. Save $29.</p>
-      <div class="links"><a class="link" href="#p-switch-kit">Shop the kit, $79</a><a class="link" href="#j-switch">How to switch</a></div>
+      <p class="sub">Six pieces. One clean routine. Save $48.</p>
+      <div class="links"><a class="link" href="#p-switch-kit">Shop the kit, $149</a><a class="link" href="#j-switch">How to switch</a></div>
       <div class="art">${pic(byId('switch-kit'))}</div>
     </div>
     <div class="promo dark">
       <span class="kicker">New</span>
       <h2 class="h-l">Cordless Water Flosser</h2>
-      <p class="sub">Three modes. USB-C. Slim aluminum body.</p>
+      <p class="sub">Three modes. Clear tank. Charging base.</p>
       <div class="links"><a class="link" href="#p-water-flosser">Shop now, $89</a></div>
-      <div class="art">${pic(byId('water-flosser'),'Graphite')}</div>
+      <div class="art">${pic(byId('water-flosser'))}</div>
     </div>
   </section>
 
@@ -730,7 +741,7 @@ function viewHome(){
       <div class="steps">
         <span class="kicker">How refills work</span>
         <h2 class="h-m">Buy the metal once. Refill the rest.</h2>
-        <ol><li>Start with a tube, tin, bottle or case</li><li>Subscribe to refills every 1, 2 or 3 months and save 15%</li><li>Send empties back free with every third refill</li></ol>
+        <ol><li>Start with a tube, tin, canister or brush</li><li>Subscribe to refills every 1, 2 or 3 months and save 15%</li><li>Send empties back free with every third refill</li></ol>
         <a class="link" href="#refills">Read more</a>
       </div>
     </div>
@@ -846,9 +857,9 @@ function viewProduct(p){
         </div>
         ${p.drop?'<p class="dropnote">Limited drop, available until December 31, 2026 or until sold out.</p>':''}
         ${p.options.length>1?`<div><div class="opt-label">Option: <b>${esc(o[0])}</b></div>
-          <div class="opts">${p.options.map((x,i)=>`<button class="obtn" data-opt="${i}" aria-pressed="${i===sel.opt}">${esc(x[0])}<small>${money(x[1])}</small></button>`).join('')}</div></div>`:''}
+          <div class="opts">${p.options.map((x,i)=>`<button class="obtn" data-opt="${i}" aria-pressed="${i===sel.opt}">${esc(x[0])}<small>${money(x[1])}</small></button>`).join('')}</div></div>`:`<div class="opt-label">${esc(o[0])}</div>`}
         ${p.sub?`<div class="ptype" role="radiogroup" aria-label="Purchase type">
-          <label class="radio"><input type="radio" name="ptype" value="sub" ${sel.sub?'checked':''}><span class="row"><span>Subscribe and save 15%<br><select id="freq" aria-label="Delivery frequency">${FREQ.map((f,i)=>`<option value="${i}" ${i===sel.freq?'selected':''}>${f}</option>`).join('')}</select></span><span>${money(subPrice)}</span></span></label>
+          <label class="radio"><input type="radio" name="ptype" value="sub" ${sel.sub?'checked':''}><span class="row"><span>Subscribe and save 15%<br><select id="freq" aria-label="Delivery frequency">${freqOf(p).map((f,i)=>`<option value="${i}" ${i===sel.freq?'selected':''}>${f}</option>`).join('')}</select></span><span>${money(subPrice)}</span></span></label>
           <label class="radio"><input type="radio" name="ptype" value="once" ${sel.sub?'':'checked'}><span class="row"><span>One-time purchase</span><span>${money(base)}</span></span></label>
         </div>`:''}
         <button class="btn block" id="addBtn">Add to bag</button>
@@ -856,7 +867,7 @@ function viewProduct(p){
         ${insideCard(p)}
         <div>
           <details open><summary>How to use</summary><div class="body"><p>${p.use}</p></div></details>
-          <details><summary>Refills and recycling</summary><div class="body"><p>${p.sub?'Refills ship in recyclable or compostable packaging. Subscribers get a free return label for empties with every third refill.':'Built to last for years. When it is time, send it back and we will recycle the metal.'}</p></div></details>
+          <details><summary>Refills and recycling</summary><div class="body"><p>${p.sub?'Refills ship in recyclable paper packaging. Subscribers get a free return label for empties with every third refill.':'Built to last for years. When it is time, send it back and we will recycle the metal.'}</p></div></details>
           <details><summary>Shipping and returns</summary><div class="body"><p>All prices in Canadian dollars, with no duties because we ship within Canada.</p><p>Unopened items can be returned free within 30 days.</p></div></details>
           <details><summary>Reviews</summary><div class="body"><p>Reviews open at launch.</p></div></details>
         </div>
@@ -919,7 +930,7 @@ function viewCheckout(){
     </div>
   </section>`;
 }
-function lineMeta(i){const p=byId(i.id);return esc(p.options[i.opt][0])+(i.sub?`<br><span class="sub-tag">Subscription · ${FREQ[i.freq].toLowerCase()}</span>`:'')}
+function lineMeta(i){const p=byId(i.id);return esc(p.options[i.opt][0])+(i.sub?`<br><span class="sub-tag">Subscription · ${freqOf(p)[i.freq].toLowerCase()}</span>`:'')}
 function renderSummary(){
   const prov=$('#coProv').value,exp=document.querySelector('input[name=ship]:checked').value==='exp';
   const t=totals(),ship=exp?16:(t.net>=FREE_SHIP?0:8),tax=(t.net+ship)*PROV[prov][1]/100;
@@ -939,7 +950,7 @@ function viewRefills(){
   return `<section class="wrap">
     <div class="shop-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / How refills work</nav><h1 class="h-l">How refills work</h1><p class="lede">Buy the metal once, then refill only what runs out. Here is how subscriptions, shipping and recycling work.</p></div>
     <div class="guide-grid">
-      <div><b>1 · Start with the metal</b><p>Pick a tube, tin, bottle or floss case, or get everything at once with the Switch Kit.</p></div>
+      <div><b>1 · Start with the metal</b><p>Pick a tube, tin, floss canister or toothbrush, or get everything at once with the Switch Kit.</p></div>
       <div><b>2 · Subscribe to refills</b><p>Choose every 1, 2 or 3 months and save 15% on every delivery. Skip, pause or cancel anytime.</p></div>
       <div><b>3 · Send empties back</b><p>Every third refill comes with a free return label. We recycle the aluminum and steel.</p></div>
     </div>
@@ -980,7 +991,7 @@ function viewAccount(){
         ${state.orders.length?state.orders.slice().reverse().map(o=>`<div class="order"><span>${o.n}</span><span>${money2(o.total)}</span><small>${o.date} · ${o.items.reduce((a,i)=>a+i.qty,0)} item(s): ${o.items.map(i=>esc(byId(i.id).name)).join(', ')}</small></div>`).join(''):'<p class="hint">No orders yet. <a href="#shop" data-nav="all">Start shopping</a></p>'}
       </div>
       <div class="panel"><h2>Refill subscriptions</h2>
-        ${subs.length?subs.map((i,k)=>`<div class="order"><span>${esc(byId(i.id).name)}</span><span>${money2(unit(i))}</span><small>${esc(byId(i.id).options[i.opt][0])} · ${FREQ[i.freq].toLowerCase()} · <span data-subst="${k}">Active</span> · <button class="textbtn" data-skip="${k}">Skip next</button> <button class="textbtn" data-pause="${k}">Pause</button></small></div>`).join(''):'<p class="hint">No subscriptions yet. Choose "Subscribe and save 15%" on Daily Toothpaste, Toothpaste Tablets or Silk Floss.</p>'}
+        ${subs.length?subs.map((i,k)=>`<div class="order"><span>${esc(byId(i.id).name)}</span><span>${money2(unit(i))}</span><small>${esc(byId(i.id).options[i.opt][0])} · ${freqOf(byId(i.id))[i.freq].toLowerCase()} · <span data-subst="${k}">Active</span> · <button class="textbtn" data-skip="${k}">Skip next</button> <button class="textbtn" data-pause="${k}">Pause</button></small></div>`).join(''):'<p class="hint">No subscriptions yet. Choose "Subscribe and save 15%" on Daily Toothpaste, Toothpaste Tablets or Silk Floss.</p>'}
       </div>
       <div class="panel"><h2>Details</h2><p class="hint">Name: ${esc(u.name)}<br>Email: ${esc(u.email)}<br>Member since ${u.since}</p><button class="btn ghost" id="signOut">Sign out</button></div>
       <div class="panel"><h2>Need help?</h2><p class="hint">Questions about an order or a refill? Email <a href="mailto:hello@ivori.ca">hello@ivori.ca</a> and we reply within one business day.</p><a class="link" href="#shipping">Shipping, returns and FAQ</a></div>
@@ -1013,9 +1024,9 @@ function viewShipping(){
     <p>Unopened items can be returned free within 30 days. Email <a href="mailto:hello@ivori.ca">hello@ivori.ca</a> with your order number and we send a prepaid label. Opened toothpaste, tablets and floss can't be resold for hygiene reasons, so they can't be returned. If something arrives damaged, tell us within 14 days and we replace it.</p>
     <h2>How we price</h2>
     <ul><li><b>Pay for the metal once.</b> Tubes, tins, bottles and cases cost more up front because they are built to keep.</li>
-    <li><b>Refills cost less.</b> Refill pouches and spools are priced below the first purchase because there is no new container.</li>
+    
     <li><b>Subscribe and save 15%.</b> Regular refills help us plan stock, so we pass the savings on.</li>
-    <li><b>Kits save more.</b> The Switch Kit is $79 instead of $108 when bought separately.</li>
+    <li><b>Kits save more.</b> The Switch Kit is $149 instead of $197 when bought separately.</li>
     <li><b>Free shipping over $60.</b> Set just above the price of a starter order, so most first orders and the Switch Kit ship free.</li></ul>
     <h2>Discount codes</h2>
     <p>Codes such as IVORI10 apply to one-time items. Subscriptions already save 15%, so codes and subscription savings never stack on the same item. One code per order.</p>
