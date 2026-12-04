@@ -1,2 +1,6 @@
 .DS_Store
 *.mov
+
+# temporary files from site edits
+assets/IVORI New images/_*
+.qa/
