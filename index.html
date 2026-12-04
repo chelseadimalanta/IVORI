@@ -275,6 +275,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:22px;font-weight:200}
 details[open] summary::after{content:"–"}
 details .body{padding:0 0 20px;color:var(--ash);font-size:15px;display:grid;gap:8px}
+.testcard{background:#FFF7E6;border:1px solid #F0D9A8;color:#5C4613;border-radius:var(--radius);padding:10px 14px;font-size:14px;line-height:1.5}
 .dropnote{background:#F3E3E6;color:#5A1A28;border-radius:var(--radius);padding:10px 14px;font-size:14px;font-weight:500}
 @media (max-width:900px){.pdp{grid-template-columns:1fr}.buy{position:static}}
 
@@ -920,8 +921,10 @@ function viewCheckout(){
           <div class="secure"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure, encrypted checkout</b>
           <span>In the live store, payments are processed by Shopify Payments over an encrypted HTTPS connection. IVORI never sees or stores your full card number. <a href="#privacy">How we protect you</a></span>
           <span class="paychips" aria-label="Accepted payment methods"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span></span></div>
-          <div class="field"><label for="coCard">Card number</label><input id="coCard" inputmode="numeric" autocomplete="cc-number" placeholder="Prototype: any number works"></div>
-          <div class="two"><div class="field"><label for="coExp">Expiry</label><input id="coExp" autocomplete="cc-exp" placeholder="MM / YY"></div><div class="field"><label for="coCvc">Security code</label><input id="coCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"></div></div>
+          <p class="testcard"><b>Test mode.</b> No real payments are taken. Use card <b>4242 4242 4242 4242</b> with any future expiry and any 3-digit code. To see a declined payment, use 4000 0000 0000 0002.</p>
+          <div class="field"><label for="coCard">Card number</label><input id="coCard" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" aria-describedby="cardBrand"><small id="cardBrand" class="hint"></small></div>
+          <div class="two"><div class="field"><label for="coExp">Expiry</label><input id="coExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7"></div><div class="field"><label for="coCvc">Security code</label><input id="coCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4"></div></div>
+          <div class="field"><label for="coName">Name on card</label><input id="coName" autocomplete="cc-name"></div>
         </fieldset>
         <p class="err" id="coErr" role="alert"></p>
         <button class="btn block" type="submit">Place order</button>
@@ -1185,12 +1188,43 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='coForm'){const missing=[...e.target.querySelectorAll('[required]')].filter(i=>!i.value.trim());
     e.target.querySelectorAll('[required]').forEach(i=>i.removeAttribute('aria-invalid'));
     if(missing.length){$('#coErr').textContent='Fill in the highlighted fields to place your order.';missing.forEach(i=>i.setAttribute('aria-invalid','true'));missing[0].focus();return;}
+    const cardErr=checkCard();
+    ['#coCard','#coExp','#coCvc'].forEach(q=>$(q).removeAttribute('aria-invalid'));
+    if(cardErr){$('#coErr').textContent=cardErr[1];$(cardErr[0]).setAttribute('aria-invalid','true');$(cardErr[0]).focus();return;}
+    const btn=e.target.querySelector('button[type=submit]');
+    if(btn.disabled)return;
+    btn.disabled=true;btn.textContent='Processing payment…';$('#coErr').textContent='';
+    const num=$('#coCard').value.replace(/\D/g,'');
+    setTimeout(()=>{btn.disabled=false;btn.textContent='Place order';
+      if(num==='4000000000000002'){$('#coErr').textContent='Your card was declined. Try another card. (Test mode: use 4242 4242 4242 4242.)';$('#coCard').setAttribute('aria-invalid','true');$('#coCard').focus();return;}
+      placeOrder();},1400);
+    return;}
+});
+function luhn(n){let s=0,alt=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(alt){d*=2;if(d>9)d-=9}s+=d;alt=!alt}return s%10===0}
+function cardBrand(n){return /^4/.test(n)?'Visa':/^(5[1-5]|2[2-7])/.test(n)?'Mastercard':/^3[47]/.test(n)?'American Express':''}
+function checkCard(){
+  const n=$('#coCard').value.replace(/\D/g,''),ex=$('#coExp').value.replace(/\D/g,''),c=$('#coCvc').value.replace(/\D/g,'');
+  if(n.length<13||n.length>19||!luhn(n))return ['#coCard','That card number is not valid. Check the digits and try again.'];
+  if(ex.length!==4)return ['#coExp','Enter the expiry as MM / YY.'];
+  const mm=+ex.slice(0,2),yy=2000+(+ex.slice(2));const now=new Date();
+  if(mm<1||mm>12)return ['#coExp','Enter a month from 01 to 12.'];
+  if(yy<now.getFullYear()||(yy===now.getFullYear()&&mm<now.getMonth()+1))return ['#coExp','This card has expired.'];
+  const need=cardBrand(n)==='American Express'?4:3;
+  if(c.length!==need)return ['#coCvc',`Enter the ${need}-digit security code.`];
+  return null;
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='coCard'){const n=e.target.value.replace(/\D/g,'').slice(0,19);e.target.value=n.replace(/(.{4})/g,'$1 ').trim();$('#cardBrand').textContent=cardBrand(n);}
+  if(e.target.id==='coExp'){const d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+' / '+d.slice(2):d;}
+  if(e.target.id==='coCvc'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);}
+});
+function placeOrder(){
     state.lastOrder='IVR-'+(10000+Math.floor(Math.random()*89999));
     {const t=totals(),prov=$('#coProv').value,exp=document.querySelector('input[name=ship]:checked').value==='exp',ship=exp?16:(t.net>=FREE_SHIP?0:8),total=Math.round((t.net+ship)*(1+PROV[prov][1]/100)*100)/100;
      track('purchase',{transaction_id:state.lastOrder,value:Math.round(t.net*100)/100,shipping:ship,tax:Math.round((total-t.net-ship)*100)/100,coupon:state.code||undefined,items:bagItems()});
      state.orders.push({n:state.lastOrder,date:new Date().toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'}),total,items:state.bag.map(i=>({...i}))});store.set('ivori-orders',state.orders);}
-    state.bag=[];state.code='';save();renderBag();location.hash='order-placed';}
-});
+    state.bag=[];state.code='';save();renderBag();location.hash='order-placed';
+}
 renderBag();renderSocial();route();
 </script>
 </body>
