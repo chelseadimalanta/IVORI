@@ -117,6 +117,44 @@ p{margin:0}
 .hero-art{background:var(--metal);border-radius:var(--radius);aspect-ratio:5/4.4;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;padding:10% 8% 12%;gap:4%}
 .hero-art.photo{display:block;padding:0}
 .hero-art.photo img{position:absolute;inset:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-toggle{position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.vid-toggle svg{width:14px;height:14px}
+.vid-toggle:focus-visible{outline:2px solid var(--glacier-deep);outline-offset:2px}
+/* Full-width colour bands */
+.band{padding-block:96px}
+.band-dark{background:var(--ink);color:#EEF0F2}
+.band-dark .kicker{color:var(--glacier)}
+.band-ice{background:var(--glacier-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid #3A3F45}
+.stats>div{padding:36px 32px 8px 0;display:grid;gap:12px;align-content:start}
+.stats>div+div{padding-left:32px;border-left:1px solid #3A3F45}
+.stats b{font-size:clamp(44px,5vw,72px);white-space:nowrap;font-weight:100;line-height:1;letter-spacing:-.01em;color:#fff}
+.stats span{color:#C9CED4;font-size:17px;line-height:1.5;max-width:30ch}
+.stats a{color:var(--glacier);font-size:13px;letter-spacing:.04em;text-decoration:none}
+.stats a:hover{text-decoration:underline}
+@media (max-width:860px){.stats{grid-template-columns:1fr}.stats>div+div{padding-left:0;border-left:0;border-top:1px solid #3A3F45}.band{padding-block:72px}}
+.newsstrip{position:relative;margin-top:36px}
+.ntrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.ntrack::-webkit-scrollbar{display:none}
+.ncard{scroll-snap-align:start;background:#fff;border-radius:var(--radius);padding:28px;display:grid;gap:12px;align-content:start;text-decoration:none;color:inherit;border:1px solid #D3E1E9;min-height:280px;transition:transform .25s ease,box-shadow .25s ease}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(30,33,37,.08)}
+.ncard:nth-child(3n+2){background:var(--ink);color:#EEF0F2;border-color:var(--ink)}
+.ncard:nth-child(3n+2) p{color:#C9CED4}
+.ncard:nth-child(3n+2) .nmeta{color:var(--glacier)}
+.nmeta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--glacier-deep)}
+.ncard h3{font-size:20px;font-weight:400;line-height:1.3}
+.ncard p{color:var(--ash);font-size:15px;line-height:1.55}
+.ncard .more{margin-top:auto;font-size:14px;font-weight:500}
+.nctrl{display:flex;gap:10px;align-items:center}
+.nctrl button{width:44px;height:44px;border-radius:50%;border:1px solid #B9C9D2;background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.nctrl button:hover{border-color:var(--ink)}
+.nctrl svg{width:16px;height:16px}
+.nnote{font-size:13px;color:var(--ash);margin-top:20px}
+@media (max-width:1000px){.ntrack{grid-auto-columns:calc((100% - 24px)/2)}}
+@media (max-width:640px){.ntrack{grid-auto-columns:86%}}
+@media (prefers-reduced-motion:reduce){.ntrack{scroll-behavior:auto}.ncard{transition:none}}
+
 .hero-tag{position:absolute;left:20px;top:20px;background:rgba(255,255,255,.94);border-radius:var(--radius);padding:12px 14px;font-size:13px;max-width:240px;text-decoration:none}
 .hero-tag b{display:block;font-weight:500}
 @media (max-width:600px){.hero-tag{left:12px;top:12px;max-width:180px;font-size:12px;padding:8px 10px}}
@@ -511,6 +549,17 @@ const GALLERY={
   'switch-kit':[['images/switchkit-counter.jpg','All six Switch Kit pieces set up on a marble bathroom counter by a window','In use'],['images/switchkit-life.jpg','Silk Floss, brush stand, toothbrush and toothpaste from the Switch Kit on a bathroom counter','On the counter']],
   'black-cherry':[['images/blackcherry-life.jpg','Black Cherry toothpaste on a marble counter with the toothbrush, floss and water flosser','In use']]
 };
+/* Sources for the numbers band and news strip. Real articles and studies, linked. */
+const NEWS=[
+ {src:'National Geographic',date:'June 2019',title:'How your toothbrush became a part of the plastic crisis',text:'About a billion toothbrushes are thrown away in the U.S. each year, and around 23 billion worldwide if everyone replaced theirs as often as dentists advise.',url:'https://www.nationalgeographic.com/environment/article/story-of-plastic-toothbrushes'},
+ {src:'Statistics Canada',date:'June 2025',title:'More plastic diverted from landfills in Canada, but waste and pollution remain high',text:'Canadians discarded nearly 5 million tonnes of plastic in 2021, about 130 kg per person. Packaging was the largest share of plastic that leaked into the environment.',url:'https://www.statcan.gc.ca/o1/en/plus/8174-more-plastic-diverted-landfills-canada-waste-and-pollution-remain-high'},
+ {src:'Peer-reviewed study · PubMed',date:'2025',title:'Patterns and risks of microplastic release during primary oral care',text:'Researchers estimated that ordinary plastic toothbrushes release at least 2.3 million microplastic particles per person each year, most of them smaller than 100 micrometres.',url:'https://pubmed.ncbi.nlm.nih.gov/40680448/'},
+ {src:'Packaging Insights',date:'February 2022',title:'Colgate-Palmolive encourages recycling with breakthrough toothpaste tubes',text:'Most toothpaste tubes are made from mixed materials that recycling systems can\'t separate, so up to 20 billion are thrown away worldwide every year.',url:'https://www.packaginginsights.com/news/recycle-me-colgate-palmolive-encourages-consumer-recycling-in-us-with-breakthrough-toothpaste-tubes.html'},
+ {src:'New England Journal of Medicine',date:'March 2024',title:'Microplastics and nanoplastics in atheromas and cardiovascular events',text:'Plastic particles were found in the artery plaque of more than half of 257 patients. They had a higher rate of heart attack, stroke or death over about three years. The study shows a link, not proof of cause.',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11009876/'},
+ {src:'Statistics Canada',date:'March 2026',title:'Plastics in Canada: From production to recycling, 2022',text:'In 2022, 121.5 kg of plastic were disposed of for every person in Canada, counting homes, businesses and construction.',url:'https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2026012-eng.htm'},
+ {src:'Nature Medicine',date:'February 2025',title:'Bioaccumulation of microplastics in decedent human brains',text:'Brain samples from 2024 held more micro- and nanoplastics than samples from 2016, and more than liver or kidney samples. What that means for health is still being studied.',url:'https://pubmed.ncbi.nlm.nih.gov/39901044/'},
+ {src:'Government of Canada',date:'January 2026',title:'Single-use Plastics Prohibition Regulations stay in force',text:'The Federal Court of Appeal upheld the legal basis for Canada\'s ban on single-use plastics like checkout bags, straws and cutlery, so the rules remain in effect.',url:'https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/reduce-plastic-waste/single-use-plastic-overview.html'}
+];
 const JOURNAL=[
  {slug:'switch',title:'How to switch to natural oral care, one piece at a time',img:'counter',read:'4 min read',
   dek:"You don't need to throw anything out. Start with what runs out first.",
@@ -675,8 +724,10 @@ function insideCard(p){
 function viewHome(){
   const best=['switch-kit','daily-toothpaste','aluminum-toothbrush','silk-floss'].map(byId);
   const cats=[['Toothpaste','daily-toothpaste','Paste and tablets'],['Tools','aluminum-toothbrush','Brush, floss, scrape'],['Accessories','brush-stand','For the counter and the road']];
-  const heroArt=LIFE.counter?`<div class="hero-art photo">${photo('images/switchkit-counter.jpg','All six IVORI Switch Kit pieces on a marble bathroom counter: tongue scraper, floss canister, toothbrush and toothpaste in the stand, and the water flosser','42% 50%')}<a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Six pieces, one clean routine. Shop the kit ›</a></div>`
-    :`<div class="hero-art" aria-hidden="true">${art('bottle')}${art('tube')}${art('tin')}</div>`;
+  const heroArt=`<div class="hero-art photo">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="Silent looping video of IVORI products in use: the Switch Kit on a bathroom counter, toothpaste, floss, tongue scraper, travel kit, water flosser and Black Cherry toothpaste"><source src="media/hero-loop.mp4" type="video/mp4"></video>
+      <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Six pieces, one clean routine. Shop the kit ›</a></div>`;
   return `
   <section class="wrap hero">
     <div class="hero-copy">
@@ -694,6 +745,18 @@ function viewHome(){
     <div><b>Refills on your schedule</b><span>Subscribe and save 15%, skip anytime.</span></div>
     <div><b>Prices in CAD</b><span>Free shipping over $60.</span></div>
   </div></div>
+
+  <section class="band band-dark" style="margin-top:72px" aria-labelledby="numbersHead">
+    <div class="wrap">
+      <span class="kicker">The problem in numbers</span>
+      <h2 class="h-l" id="numbersHead" style="margin-top:14px;max-width:18ch">Your bathroom has a plastic problem.</h2>
+      <div class="stats">
+        <div><b>1 billion</b><span>toothbrushes thrown away in the U.S. every year, most of them plastic.</span><a href="${NEWS[0].url}" target="_blank" rel="noopener">National Geographic, 2019 ↗</a></div>
+        <div><b>5 million</b><span>tonnes of plastic thrown away in Canada every year, from homes and businesses.</span><a href="${NEWS[1].url}" target="_blank" rel="noopener">Statistics Canada, 2025 ↗</a></div>
+        <div><b>20 billion</b><span>toothpaste tubes thrown away worldwide each year, because most can't be recycled.</span><a href="${NEWS[3].url}" target="_blank" rel="noopener">Colgate-Palmolive, 2022 ↗</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap section">
     <div class="section-head"><h2 class="h-l">Shop the routine</h2><a class="link" href="#shop" data-nav="all">Shop all</a></div>
@@ -792,7 +855,20 @@ function viewHome(){
     </div>
   </section>
 
-  <section class="wrap"><div class="news">
+  <section class="band band-ice" aria-labelledby="newsHead">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <div style="display:grid;gap:10px"><span class="kicker">In the news</span><h2 class="h-l" id="newsHead">Why we switched</h2><p class="lede" style="max-width:52ch">What the research says about plastic in our routines, our homes and our bodies.</p></div>
+        <div class="nctrl"><button type="button" id="newsPrev" aria-label="Previous article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="newsNext" aria-label="Next article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="newsstrip" aria-roledescription="carousel" aria-label="News about plastic waste and microplastics">
+        <div class="ntrack" id="newsTrack" tabindex="0">${NEWS.map(n=>`<a class="ncard" href="${n.url}" target="_blank" rel="noopener"><span class="nmeta">${esc(n.src)} · ${esc(n.date)}</span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><span class="more">Read the source ↗</span></a>`).join('')}</div>
+      </div>
+      <p class="nnote">Summaries are written by IVORI. Each card links to the original article or study.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:72px"><div class="news">
     <div style="display:grid;gap:10px"><h2 class="h-m">First to know about new drops</h2><p style="color:var(--ash)">Limited flavours, restocks and early access. One or two emails a month.</p></div>
     <form id="newsForm" novalidate>
       <div class="field"><label for="newsEmail">Email address</label><input id="newsEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
@@ -1108,6 +1184,7 @@ function closeBag(){if(!$('#drawer').classList.contains('on'))return;$('#drawer'
 
 /* ---------- Router ---------- */
 function route(){
+  clearInterval(newsTimer);
   const h=location.hash.slice(1)||'home',main=$('#main');
   closeBag();$('#navLinks').classList.remove('open');
   if(h==='shop'){main.innerHTML=viewShop();$('#sort').value=state.sort;renderResults();}
@@ -1121,7 +1198,7 @@ function route(){
   else if(h==='privacy')main.innerHTML=viewPrivacy();
   else if(h==='about')main.innerHTML=viewAbout();
   else if(h==='order-placed')main.innerHTML=viewDone(state.lastOrder||'IVR-10421');
-  else{main.innerHTML=viewHome();loadTranscript();}
+  else{main.innerHTML=viewHome();loadTranscript();initHome();}
   renderAcctBtn();
   if(scrollToVideo){scrollToVideo=false;setTimeout(()=>{const v=document.querySelector('.video');if(v)v.scrollIntoView()},0)}else window.scrollTo(0,0);
   document.title=h==='home'?'IVORI Oral Care':((main.querySelector('h1')||{}).textContent||'IVORI')+' · IVORI';
@@ -1130,6 +1207,29 @@ function route(){
 window.addEventListener('hashchange',route);
 let scrollToVideo=false;
 function renderAcctBtn(){const b=$('#acctBtn'),u=state.user;b.setAttribute('aria-label',u?'Your account, signed in as '+u.name:'Sign in or create an account');b.innerHTML=u?`<span class="initial">${esc(u.name[0].toUpperCase())}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}
+let newsTimer=null;
+const reduceMotion=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function initHome(){
+  const v=$('#heroVideo'),t=$('#vidToggle');
+  if(v&&t){
+    const setBtn=()=>{const paused=v.paused;t.setAttribute('aria-label',paused?'Play background video':'Pause background video');t.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'};
+    if(reduceMotion()){v.removeAttribute('autoplay');v.pause();}
+    v.addEventListener('play',setBtn);v.addEventListener('pause',setBtn);setBtn();
+    t.addEventListener('click',()=>{v.paused?v.play():v.pause()});
+  }
+  const tr=$('#newsTrack');if(!tr)return;
+  const step=dir=>{const c=tr.querySelector('.ncard');if(!c)return;const w=c.getBoundingClientRect().width+24;
+    const atEnd=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+    if(dir>0&&atEnd)tr.scrollTo({left:0});else if(dir<0&&tr.scrollLeft<=4)tr.scrollTo({left:tr.scrollWidth});else tr.scrollBy({left:dir*w});};
+  $('#newsPrev').onclick=()=>{step(-1);stopNews()};
+  $('#newsNext').onclick=()=>{step(1);stopNews()};
+  clearInterval(newsTimer);
+  const startNews=()=>{if(reduceMotion())return;clearInterval(newsTimer);newsTimer=setInterval(()=>{if(!document.hidden)step(1)},5000)};
+  const stopNews=()=>clearInterval(newsTimer);
+  ['mouseenter','focusin','touchstart'].forEach(ev=>tr.addEventListener(ev,stopNews,{passive:true}));
+  ['mouseleave','focusout'].forEach(ev=>tr.addEventListener(ev,startNews));
+  startNews();
+}
 let transcriptHTML='';
 function loadTranscript(){const t=$('#transcript');if(!t)return;if(transcriptHTML){t.innerHTML=transcriptHTML;return}
   fetch('media/ivori-routine.vtt').then(r=>r.ok?r.text():Promise.reject()).then(v=>{transcriptHTML=v.split(/\n\n+/).map(b=>b.split('\n').filter(l=>l&&!/-->|^WEBVTT|^\d+$/.test(l)).join(' ')).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');const t2=$('#transcript');if(t2)t2.innerHTML=transcriptHTML}).catch(()=>{const t2=$('#transcript');if(t2)t2.innerHTML='<p>Transcript unavailable.</p>'})}
