@@ -117,8 +117,9 @@ p{margin:0}
 .hero-art{background:var(--metal);border-radius:var(--radius);aspect-ratio:5/4.4;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;padding:10% 8% 12%;gap:4%}
 .hero-art.photo{display:block;padding:0}
 .hero-art.photo img{position:absolute;inset:0}
-.hero-tag{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.94);border-radius:var(--radius);padding:12px 14px;font-size:13px;max-width:240px;text-decoration:none}
+.hero-tag{position:absolute;left:20px;top:20px;background:rgba(255,255,255,.94);border-radius:var(--radius);padding:12px 14px;font-size:13px;max-width:240px;text-decoration:none}
 .hero-tag b{display:block;font-weight:500}
+@media (max-width:600px){.hero-tag{left:12px;top:12px;max-width:180px;font-size:12px;padding:8px 10px}}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}}
 
 /* Promise strip */
@@ -674,7 +675,7 @@ function insideCard(p){
 function viewHome(){
   const best=['switch-kit','daily-toothpaste','aluminum-toothbrush','silk-floss'].map(byId);
   const cats=[['Toothpaste','daily-toothpaste','Paste and tablets'],['Tools','aluminum-toothbrush','Brush, floss, scrape'],['Accessories','brush-stand','For the counter and the road']];
-  const heroArt=LIFE.counter?`<div class="hero-art photo">${photo(LIFE.counter,LIFE_ALT.counter,'40% 50%')}<a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Six pieces, one clean routine. Shop the kit ›</a></div>`
+  const heroArt=LIFE.counter?`<div class="hero-art photo">${photo('images/switchkit-counter.jpg','All six IVORI Switch Kit pieces on a marble bathroom counter: tongue scraper, floss canister, toothbrush and toothpaste in the stand, and the water flosser','42% 50%')}<a class="hero-tag" href="#p-switch-kit"><b>The Switch Kit</b>Six pieces, one clean routine. Shop the kit ›</a></div>`
     :`<div class="hero-art" aria-hidden="true">${art('bottle')}${art('tube')}${art('tin')}</div>`;
   return `
   <section class="wrap hero">
