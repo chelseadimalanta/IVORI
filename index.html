@@ -451,7 +451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="foot-base">
       <span>© 2026 IVORI · Canada (CAD)</span>
-      <span>Website prototype · ITM550 Advanced E-Business</span>
+      <span>Secure checkout · Ships across Canada</span>
     </div>
   </div>
 </footer>
@@ -642,7 +642,7 @@ try{state.bag=JSON.parse(localStorage.getItem('ivori-bag')||'[]').filter(i=>PROD
 if(!CODES[state.code])state.code='';
 state.bag=state.bag.filter(i=>PRODUCTS.some(p=>p.id===i.id));
 function save(){try{localStorage.setItem('ivori-bag',JSON.stringify(state.bag));localStorage.setItem('ivori-code',state.code)}catch(e){}}
-/* Demo account: stored only in this browser. No password is saved. */
+/* Accounts (test mode): stored only in this browser. No password is saved. */
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 state.user=store.get('ivori-user',null);state.orders=store.get('ivori-orders',[]).map(o=>({...o,items:o.items.filter(i=>PRODUCTS.some(p=>p.id===i.id))})).filter(o=>o.items.length);
 const $=s=>document.querySelector(s);
@@ -877,7 +877,7 @@ function viewProduct(p){
           <details open><summary>How to use</summary><div class="body"><p>${p.use}</p></div></details>
           <details><summary>Refills and recycling</summary><div class="body"><p>${p.sub?'Refills ship in recyclable paper packaging. Subscribers get a free return label for empties with every third refill.':'Built to last for years. When it is time, send it back and we will recycle the metal.'}</p></div></details>
           <details><summary>Shipping and returns</summary><div class="body"><p>All prices in Canadian dollars, with no duties because we ship within Canada.</p><p>Unopened items can be returned free within 30 days.</p></div></details>
-          <details><summary>Reviews</summary><div class="body"><p>Reviews open at launch.</p></div></details>
+          <details><summary>Reviews</summary><div class="body"><p>No reviews yet. Reviews from verified buyers will appear here.</p></div></details>
         </div>
         <div class="share" aria-label="Share this product"><span>Share</span>
           <a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(location.href)}&description=${encodeURIComponent('IVORI '+p.name)}" target="_blank" rel="noopener">Pinterest</a>
@@ -911,7 +911,6 @@ function viewCheckout(){
     <nav class="crumbs" aria-label="Breadcrumb" style="padding-top:28px"><a href="#home">Home</a> / Checkout</nav>
     <div class="checkout">
       <form class="co-form" id="coForm" novalidate>
-        <p class="proto">This is a website prototype. No payment is taken and no order is shipped.</p>
         <fieldset><legend>Contact</legend>${state.user?`<p class="hint" style="font-size:14px;color:var(--ash)">Signed in as ${esc(state.user.name)}. This order will appear in <a href="#account">your account</a>.</p>`:`<p style="font-size:14px;color:var(--ash)">Have an account? <a href="#account">Sign in</a> for faster checkout, or continue as a guest.</p>`}<div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required value="${state.user?esc(state.user.email):''}"></div></fieldset>
         <fieldset><legend>Shipping address</legend>
           <div class="two"><div class="field"><label for="coFirst">First name</label><input id="coFirst" autocomplete="given-name" required></div><div class="field"><label for="coLast">Last name</label><input id="coLast" autocomplete="family-name" required></div></div>
@@ -926,7 +925,7 @@ function viewCheckout(){
         </fieldset>
         <fieldset><legend>Payment</legend>
           <div class="secure"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure, encrypted checkout</b>
-          <span>This page is encrypted with HTTPS. In test mode, card details are only checked in your browser and never sent or saved. At launch, payments will go through a PCI DSS Level 1 certified processor, so IVORI never sees your full card number. <a href="#privacy">How we protect you</a></span>
+          <span>This page is encrypted with HTTPS. In test mode, card details are only checked in your browser and never sent or saved. When the store goes live, payments will go through a PCI DSS Level 1 certified processor, so IVORI never sees your full card number. <a href="#privacy">How we protect you</a></span>
           <span class="paychips" id="payChips" aria-label="Accepted payment methods"><span data-brand="Visa">Visa</span><span data-brand="Mastercard">Mastercard</span><span data-brand="American Express">Amex</span><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span></span></div>
           <p class="testcard"><b>Test mode.</b> No real payments are taken. Use card <b>4242 4242 4242 4242</b> with any future expiry and any 3-digit code. To see a declined payment, use 4000 0000 0000 0002.</p>
           <div class="field"><label for="coCard">Card number</label><div class="cardwrap"><input id="coCard" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" aria-describedby="cardBrand"><span id="cardBrand" class="brandtag" aria-live="polite"></span></div></div>
@@ -975,7 +974,6 @@ function pageHead(crumb,title,lede){return `<div class="shop-head"><nav class="c
 function viewAccount(){
   const u=state.user;
   if(!u)return `<section class="wrap">${pageHead('Account','Your account','Sign in to see your orders and manage refill subscriptions.')}
-    <p class="proto" style="margin-bottom:20px">Prototype: your account is saved only in this browser. Passwords are never stored.</p>
     <div class="acct">
       <div class="panel"><h2>Sign in</h2>
         <form id="signinForm" novalidate>
@@ -1052,7 +1050,7 @@ function viewPrivacy(){
   <div class="page">
     <h2>Payments</h2>
     <p>This store is running in test mode. No real payments are taken, and card details never leave your browser: they are checked on your device and cleared as soon as the order is placed. Nothing is sent to a server or saved.</p>
-    <p>At launch, checkout will go through a payment processor certified to PCI DSS Level 1, the highest standard for handling card data, such as Stripe or Shopify Payments. Card details will go straight from your browser to the processor over an encrypted connection, so IVORI never sees or stores your full card number.</p>
+    <p>When the store goes live, checkout will go through a payment processor certified to PCI DSS Level 1, the highest standard for handling card data, such as Stripe or Shopify Payments. Card details will go straight from your browser to the processor over an encrypted connection, so IVORI never sees or stores your full card number.</p>
     <h2>Encrypted connection</h2>
     <p>Every page is served over HTTPS with TLS encryption, so information you type, like your address or password, can't be read or changed by anyone between you and the site, for example on public Wi-Fi. Look for the lock icon in your browser's address bar.</p>
     <h2>How the site is built to stay safe</h2>
@@ -1060,14 +1058,13 @@ function viewPrivacy(){
     <li><b>Safe handling of what you type.</b> Text you enter, like your name or a search, is escaped before it is shown on the page, so it can't run as code.</li>
     <li><b>Limits on outside code.</b> A content security policy only allows scripts from this site and Google Analytics, and outside links open in a new, isolated tab.</li></ul>
     <h2>Your account</h2>
-    <ul><li>Today, demo accounts are saved only in your own browser, and passwords are never saved anywhere.</li><li>At launch, passwords will be stored only as salted hashes, never as plain text, and two-step verification will be available.</li><li>We will never ask for your password or card number by email, text or social media message.</li></ul>
+    <ul><li>While the store is in test mode, accounts are saved only in your own browser and passwords are never saved anywhere.</li><li>When the store goes live, passwords will be stored only as salted hashes, never as plain text, and two-step verification will be available.</li><li>We will never ask for your password or card number by email, text or social media message.</li></ul>
     <h2>What we collect and why</h2>
     <p>We collect your name, email and shipping address to fulfil orders, and your order history to run refill subscriptions. We use Google Analytics to understand which pages are visited, so we can improve the site. It uses cookies and does not tell us who you are. We do not sell your personal information.</p>
     <h2>Your rights</h2>
     <p>We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). You can ask to see, correct or delete your information at any time by emailing <a href="mailto:privacy@ivori.ca">privacy@ivori.ca</a>.</p>
     <h2>On social media</h2>
     <p>Our only official accounts are listed in the site footer. We will never DM you asking for payment or to claim a prize. If you see an account pretending to be IVORI, please report it to us.</p>
-    <p class="proto" style="margin-top:28px">Prototype note: this demo site takes no payments. The account feature stores a name and email in your browser only, and you can remove it anytime by signing out.</p>
   </div></section>`;
 }
 function viewAbout(){
@@ -1185,7 +1182,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='codeForm'){const v=$('#codeIn').value.trim().toUpperCase();
     if(CODES[v]){state.code=v;state.codeMsg='';}else state.codeMsg=v?`“${v}” isn't a valid code. Try IVORI10.`:'Enter a code first.';
     save();renderBag();state.codeMsg='';$('#codeIn').focus();}
-  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();const ok=/^\S+@\S+\.\S+$/.test(v);$('#newsNote').textContent=ok?"You're on the list. (Prototype: no email is stored.)":'Enter a valid email address, like you@example.com.';if(ok)track('sign_up',{method:'newsletter'});}
+  if(e.target.id==='newsForm'){const v=$('#newsEmail').value.trim();const ok=/^\S+@\S+\.\S+$/.test(v);$('#newsNote').textContent=ok?"You're on the list. Watch your inbox for the next drop.":'Enter a valid email address, like you@example.com.';if(ok)track('sign_up',{method:'newsletter'});}
   const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
   if(e.target.id==='signupForm'){const n=$('#suName').value.trim(),em=$('#suEmail').value.trim(),pw=$('#suPass').value;
     $('#suErr').textContent=!n?'Enter your first name.':!okEmail(em)?'Enter a valid email address.':pw.length<8?'Use a password of at least 8 characters.':'';
