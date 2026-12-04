@@ -18,6 +18,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MC6HJ2GZ');</script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com; media-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IVORI Oral Care</title>
 <meta name="description" content="IVORI makes natural oral care in refillable metal packaging. Toothpaste, tablets, floss, brushes and tools, with refills that come to you. Prices in CAD.">
@@ -479,7 +481,7 @@ const LIFE={counter:'images/life-counter.jpg',travel:'images/travelkit-life.jpg'
 const LIFE_ALT={counter:'IVORI toothpaste, brush and stand on a marble bathroom counter',travel:'Open IVORI travel kit with toothbrush and toothpaste beside a blue toiletry bag on a marble counter',hands:'Hands squeezing an IVORI aluminum toothpaste tube over a sink'};
 const FREQ=['Every month','Every 2 months','Every 3 months'];
 /* Social accounts: update the handles here once the accounts are live. */
-const SOCIAL=[['Instagram','https://www.instagram.com/ivori.care/'],['TikTok','https://www.tiktok.com/@ivori.care'],['Pinterest','https://www.pinterest.com/ivoricare/']];
+const SOCIAL=[['Instagram','https://www.instagram.com/ivori.care/'],['Pinterest','https://www.pinterest.com/ivoricare/']];
 /* Alt text for each product's main photo. */
 const ALT={
   'daily-toothpaste':'Brushed silver IVORI Daily Toothpaste tube standing upright on a soft grey background',
@@ -923,7 +925,7 @@ function viewCheckout(){
         </fieldset>
         <fieldset><legend>Payment</legend>
           <div class="secure"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure, encrypted checkout</b>
-          <span>In the live store, payments are processed by Shopify Payments over an encrypted HTTPS connection. IVORI never sees or stores your full card number. <a href="#privacy">How we protect you</a></span>
+          <span>This page is encrypted with HTTPS. In test mode, card details are only checked in your browser and never sent or saved. At launch, payments will go through a PCI DSS Level 1 certified processor, so IVORI never sees your full card number. <a href="#privacy">How we protect you</a></span>
           <span class="paychips" id="payChips" aria-label="Accepted payment methods"><span data-brand="Visa">Visa</span><span data-brand="Mastercard">Mastercard</span><span data-brand="American Express">Amex</span><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span></span></div>
           <p class="testcard"><b>Test mode.</b> No real payments are taken. Use card <b>4242 4242 4242 4242</b> with any future expiry and any 3-digit code. To see a declined payment, use 4000 0000 0000 0002.</p>
           <div class="field"><label for="coCard">Card number</label><div class="cardwrap"><input id="coCard" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" aria-describedby="cardBrand"><span id="cardBrand" class="brandtag" aria-live="polite"></span></div></div>
@@ -1047,19 +1049,24 @@ function viewShipping(){
 function viewPrivacy(){
   return `<section class="wrap">${pageHead('Privacy and security','Privacy and security','How we keep your payments, account and data safe.')}
   <div class="page">
-    <h2>Secure payments</h2>
-    <p>In the live store, checkout runs on Shopify. Payments go through Shopify Payments, which is certified to PCI DSS Level 1, the highest standard for handling card data. Card details are encrypted and sent straight to the payment processor. IVORI never sees or stores your full card number.</p>
+    <h2>Payments</h2>
+    <p>This store is running in test mode. No real payments are taken, and card details never leave your browser: they are checked on your device and cleared as soon as the order is placed. Nothing is sent to a server or saved.</p>
+    <p>At launch, checkout will go through a payment processor certified to PCI DSS Level 1, the highest standard for handling card data, such as Stripe or Shopify Payments. Card details will go straight from your browser to the processor over an encrypted connection, so IVORI never sees or stores your full card number.</p>
     <h2>Encrypted connection</h2>
-    <p>Every page is served over HTTPS with TLS encryption, so information you type, like your address or password, can't be read in transit. Look for the lock icon in your browser's address bar.</p>
+    <p>Every page is served over HTTPS with TLS encryption, so information you type, like your address or password, can't be read or changed by anyone between you and the site, for example on public Wi-Fi. Look for the lock icon in your browser's address bar.</p>
+    <h2>How the site is built to stay safe</h2>
+    <ul><li><b>No database to attack.</b> The store is a static site with no server-side database, so there is nothing for attacks such as SQL injection to reach.</li>
+    <li><b>Safe handling of what you type.</b> Text you enter, like your name or a search, is escaped before it is shown on the page, so it can't run as code.</li>
+    <li><b>Limits on outside code.</b> A content security policy only allows scripts from this site and Google Analytics, and outside links open in a new, isolated tab.</li></ul>
     <h2>Your account</h2>
-    <ul><li>Passwords are stored only as secure hashes by our platform, never as plain text.</li><li>You can turn on two-step verification once accounts launch.</li><li>We will never ask for your password or card number by email, text or social media message.</li></ul>
+    <ul><li>Today, demo accounts are saved only in your own browser, and passwords are never saved anywhere.</li><li>At launch, passwords will be stored only as salted hashes, never as plain text, and two-step verification will be available.</li><li>We will never ask for your password or card number by email, text or social media message.</li></ul>
     <h2>What we collect and why</h2>
     <p>We collect your name, email and shipping address to fulfil orders, and your order history to run refill subscriptions. We use Google Analytics to understand which pages are visited, so we can improve the site. It uses cookies and does not tell us who you are. We do not sell your personal information.</p>
     <h2>Your rights</h2>
     <p>We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). You can ask to see, correct or delete your information at any time by emailing <a href="mailto:privacy@ivori.ca">privacy@ivori.ca</a>.</p>
     <h2>On social media</h2>
     <p>Our only official accounts are listed in the site footer. We will never DM you asking for payment or to claim a prize. If you see an account pretending to be IVORI, please report it to us.</p>
-    <p class="proto" style="margin-top:28px">Prototype note: this demo site takes no payments. The account feature stores a name and email in your browser only.</p>
+    <p class="proto" style="margin-top:28px">Prototype note: this demo site takes no payments. The account feature stores a name and email in your browser only, and you can remove it anytime by signing out.</p>
   </div></section>`;
 }
 function viewAbout(){
